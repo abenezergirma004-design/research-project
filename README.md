@@ -58,7 +58,7 @@ To assess digital information literacy and responsible generative AI use among I
 
 - **Member 1:** Abiy Getahun - GitHub: abiygetahun2005-ctrl - Coordinating the research, developing the research proposal, defining research questions and objectives, developing the methodology, overseeing research documentation, and managing the GitHub repository.
 - **Member 2:** Abenezer Girma - GitHub: abenezergirma004-design - Identifying relevant academic sources, reviewing related studies, and contributing to the literature review.
-- **Member 3:** Beakal Elias - GitHub: [Username] - Assisting in developing the questionnaire, reviewing questions, and preparing the pilot study.
+- **Member 3:** Beakal Elias - GitHub: beakaleliyas611-arch - Assisting in developing the questionnaire, reviewing questions, and preparing the pilot study.
 - **Member 4:** Natnael Esatu - GitHub: [Username] - Assisting with participant recruitment, questionnaire distribution, and organizing collected data.
 - **Member 5:** Sofonias Asfaw - GitHub: [Username] - Assisting with data analysis, interpreting findings, preparing tables, and contributing to the final report.
   
