@@ -1,26 +1,44 @@
 # Data Dictionary
 
-Coding is used in the analysis file. The original text responses are kept in the raw export.
+## Dataset
 
-| Variable | Question | Type | Values / coding |
-|---|---|---|---|
-| consent | Agree to participate | Categorical | Yes / No (No excluded) |
-| year | Year of study | Ordinal | 1 to 5 |
-| gender | Gender | Categorical | Male, Female, Prefer not to say |
-| used_ai | Ever used generative AI for academic work | Categorical | Yes / No (No excluded) |
-| tool_chatgpt, tool_gemini, tool_claude, tool_copilot, tool_deepseek, tool_other | Q4 tools used | Binary | 1 = selected, 0 = not selected |
-| freq_use | Q5 frequency of use | Ordinal | 1 Rarely, 2 A few times a month, 3 A few times a week, 4 Daily |
-| use_explain, use_summarize, use_write, use_code, use_refs, use_fulldraft, use_translate, use_other | Q6 purposes | Binary | 1 = selected, 0 = not |
-| submit_unedited | Q7 | Ordinal | 1 Never, 2 Sometimes, 3 Often, 4 Always |
-| disclose_ai | Q8 | Ordinal | 1 Never, 2 Sometimes, 3 Often, 4 Always |
-| lik_verify_facts, lik_check_refs, lik_spot_errors, lik_compare_sources, lik_aware_confident_errors | Q9 a-e | Ordinal | 1 Strongly disagree ... 5 Strongly agree |
-| q10 to q14 | Knowledge items | Binary | 1 = correct, 0 = incorrect |
-| lit_score | Sum of q10-q14 | Numeric | 0 to 5 |
-| lit_level | From lit_score | Ordinal | Low (0-1), Medium (2-3), High (4-5) |
-| ch_accuracy, ch_fake_refs, ch_overdepend, ch_policy, ch_plagiarism, ch_access, ch_prompts, ch_none, ch_other | Q15 challenges | Binary | 1 = selected, 0 = not |
-| lik_policy_aware, lik_training, lik_overdepend, lik_need_training | Q16 a-d | Ordinal | 1 to 5 as above |
-| comment | Q17 | Text | Optional, not coded |
+**File:** `data/processed/cleaned_responses.csv`  
+**Source:** `Digital Information Literacy and Responsible Generative AI Use (Responses).xlsx`, sheet `Form Responses 1`.  
+**Rows:** 27 submitted responses.  
+**Columns:** Timestamp and consent field removed from the analysis copy; original export should be retained unchanged in a restricted/raw location.  
+**Missing values:** Blank cells are preserved as missing; they are not converted to zero or an assumed response.
 
-## Notes
-- Timestamp is removed before the dataset is shared.
-- No names, emails or other identifiers are collected.
+## Variables
+
+| Variable (source question) | Description | Data type | Notes |
+|---|---|---|
+| Q1 | What is your year of study? | Categorical | Original response wording retained. |
+| Q2 | What is your gender? | Categorical | Original response wording retained. |
+| Q3 | Have you ever used a generative AI tool (e.g. ChatGPT, Gemini, Claude) for academic work? | Categorical | Original response wording retained. |
+| Q4 | Which AI tools do you use? (select all that apply) | Multiple response | Original response wording retained. |
+| Q5 | How often do you use AI tools for assignments?  | Categorical | Original response wording retained. |
+| Q6 | What do you use AI for in your assignments? (select all that apply) | Multiple response | Original response wording retained. |
+| Q7 | How often do you submit AI-generated text with little or no editing? | Categorical | Original response wording retained. |
+| Q8 | Rate your agreement with each statement. [I check AI-generated facts against other sources] | Likert scale | Original response wording retained. |
+| Likert item 1 | Rate your agreement with each statement. [I check whether references given by AI actually exist] | Likert scale | Original response wording retained. |
+| Likert item 2 | Rate your agreement with each statement. [I can tell when an AI answer is inaccurate or made up] | Likert scale | Original response wording retained. |
+| Likert item 3 | Rate your agreement with each statement. [I compare answers from more than one source before using them] | Likert scale | Original response wording retained. |
+| Likert item 4 | Rate your agreement with each statement. [I know AI tools can give wrong answers with a confident tone] | Likert scale | Original response wording retained. |
+| Likert item 5 | An AI tool gives you a citation with author, year and journal name. What should you do first? | Categorical | Original response wording retained. |
+| Knowledge item 1 | An AI answer sounds very confident but you are unsure it is correct. What is the best action? | Categorical | Original response wording retained. |
+| Knowledge item 2 | Which statement about AI-generated text is TRUE? | Categorical | Original response wording retained. |
+| Knowledge item 3 | Which source is the most reliable for an academic assignment? | Categorical | Original response wording retained. |
+| Knowledge item 4 | You copy a paragraph from an AI tool into your assignment without any acknowledgment. This is best described as | Categorical | Original response wording retained. |
+| Knowledge item 5 | Which challenges do you face when using AI for academic work? (select all that apply) | Multiple response | Original response wording retained. |
+| Challenges item | Rate your agreement with each statement [I am aware of the AI-use rules at my university or department] | Likert scale | Original response wording retained. |
+| Responsible-use Likert item 1 | Rate your agreement with each statement [I have received training or guidance on responsible AI use] | Likert scale | Original response wording retained. |
+| Responsible-use Likert item 2 | Rate your agreement with each statement [I feel I depend too much on AI for assignments] | Likert scale | Original response wording retained. |
+| Responsible-use Likert item 3 | Rate your agreement with each statement [I think students need training on how to evaluate AI output] | Likert scale | Original response wording retained. |
+
+## Coding and interpretation
+
+- Multiple-response answers are stored as comma-separated option labels. Split on commas for option-level counts; do not count the whole combination as one category.
+- Likert responses retain their original labels (Strongly disagree, Disagree, Neutral, Agree, Strongly agree).
+- Knowledge items are scored using the answer key in `analysis/answer_key_and_scoring.md` after the key is verified.
+- The cleaned file excludes timestamps and the consent response. It does not contain names or email addresses in the exported columns.
+- Do not publish raw data if any unexpected identifying information appears in free-text responses. Review before committing publicly.
