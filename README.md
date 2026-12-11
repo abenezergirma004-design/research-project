@@ -65,6 +65,9 @@ To assess digital information literacy and responsible generative AI use among I
 ## Ethics
 
 Participation in the study will be voluntary. Participants will be informed about the purpose of the research, and responses will be collected anonymously. Research data will be handled confidentially and used for academic purposes.
+## Ethics
+
+Participation in the study was voluntary. Participants were informed about the purpose of the research, and responses were collected anonymously. The collected data were handled confidentially and used exclusively for academic purposes.
 
 ## AI Usage Declaration
 
