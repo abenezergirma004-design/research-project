@@ -10,9 +10,14 @@ The purpose was to identify possible problems with the instrument before proceed
 
 The pilot study involved two classmates who were asked to complete the questionnaire and provide responses.
 
-- **Number of participants:** 2
+- **Number of participants:**2
 - **Participant group:** Classmates
 - **Instrument tested:** Google Forms questionnaire
+
+##3. Pilot Study Procedure
+The Google Forms questionnaire was shared with two classmates through a link. They were asked to complete the questionnaire independently, following the same process intended for the main survey.
+
+After completing the questionnaire, they were asked to provide feedback on the clarity of the questions, the appropriateness of the response options, and the overall structure of the questionnaire. The research group then reviewed their responses and feedback to identify potential issues, including unclear questions, confusing response options, and possible response biases.
 
 ## 3. Issues Identified
 
