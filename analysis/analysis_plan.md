@@ -5,8 +5,7 @@ Quantitative and descriptive. Responses are summarised with frequencies, percent
 
 ## Data preparation
 1. Export the responses from the linked Google Sheet and keep the raw export unchanged (`data/raw_responses.csv`).
-2. Remove the Timestamp column. No names, student IDs or email addresses are collected.
-3. Exclude the test submission made by a research team member (response 1), and any respondent who did not consent or had never used generative AI.
+2. Exclude the test submission made by a research team member (response 1), and any respondent who did not consent or had never used generative AI.
 4. Code the responses numerically as set out in `data/data_dictionary.md` and save the cleaned file as `data/cleaned_responses.csv`.
 
 ## Missing or incomplete responses
@@ -28,4 +27,4 @@ Respondents who left an item blank are left out of the percentages for that item
 | Q1-Q2 | Respondent profile |
 
 ## Reporting
-Tables are in `analysis/results_tables.md` and are used in `report/results.md`. Results describe the respondents only and are not generalised to all Information Science students, and no claims of cause and effect are made.
+Tables are in `analysis/results_tables.md` and are used in `report/results.md`. Results describe the respondents only and are not generalised to all Information Science students.
