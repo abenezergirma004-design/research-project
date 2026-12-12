@@ -1,26 +1,37 @@
-# Data Dictionary
+# Questionnaire Documentation
 
-Coding is used in the analysis file. The original text responses are kept in the raw export.
+## Purpose
+To collect data on how Information Science students at Addis Ababa University use generative AI tools and how well they evaluate AI-generated academic information, in order to answer the two research questions of the study.
 
-| Variable | Question | Type | Values / coding |
-|---|---|---|---|
-| consent | Agree to participate | Categorical | Yes / No (No excluded) |
-| year | Year of study | Ordinal | 1 to 5 |
-| gender | Gender | Categorical | Male, Female, Prefer not to say |
-| used_ai | Ever used generative AI for academic work | Categorical | Yes / No (No excluded) |
-| tool_chatgpt, tool_gemini, tool_claude, tool_copilot, tool_deepseek, tool_other | Q4 tools used | Binary | 1 = selected, 0 = not selected |
-| freq_use | Q5 frequency of use | Ordinal | 1 Rarely, 2 A few times a month, 3 A few times a week, 4 Daily |
-| use_explain, use_summarize, use_write, use_code, use_refs, use_fulldraft, use_translate, use_other | Q6 purposes | Binary | 1 = selected, 0 = not |
-| submit_unedited | Q7 | Ordinal | 1 Never, 2 Sometimes, 3 Often, 4 Always |
-| disclose_ai | Q8 | Ordinal | 1 Never, 2 Sometimes, 3 Often, 4 Always |
-| lik_verify_facts, lik_check_refs, lik_spot_errors, lik_compare_sources, lik_aware_confident_errors | Q9 a-e | Ordinal | 1 Strongly disagree ... 5 Strongly agree |
-| q10 to q14 | Knowledge items | Binary | 1 = correct, 0 = incorrect |
-| lit_score | Sum of q10-q14 | Numeric | 0 to 5 |
-| lit_level | From lit_score | Ordinal | Low (0-1), Medium (2-3), High (4-5) |
-| ch_accuracy, ch_fake_refs, ch_overdepend, ch_policy, ch_plagiarism, ch_access, ch_prompts, ch_none, ch_other | Q15 challenges | Binary | 1 = selected, 0 = not |
-| lik_policy_aware, lik_training, lik_overdepend, lik_need_training | Q16 a-d | Ordinal | 1 to 5 as above |
-| comment | Q17 | Text | Optional, not coded |
+## Structure
+The questionnaire was built in Google Forms. It opens with a consent question and has 15 questions in five sections.
 
-## Notes
-- Timestamp is removed before the dataset is shared.
-- No names, emails or other identifiers are collected.
+| Section | Questions | Addresses |
+|---|---|---|
+| Consent | 1 | Ethics |
+| 1. Demographic information | Q1-Q2 | Respondent profile |
+| 2. Generative AI usage | Q3-Q7 | RQ2 / Objective 2 |
+| 3. Evaluating AI-generated information | Q8 | RQ1 / Objective 1 |
+| 4. Knowledge of responsible AI use | Q9-Q13 | RQ1 / Objective 1 |
+| 5. Challenges and responsible AI practices | Q14-Q15 | Supporting context for RQ2 |
+
+## Item types
+- Single-choice and multiple-selection items for background, tools, frequency, purposes and challenges.
+- Two five-point Likert grids (Strongly disagree to Strongly agree): five statements in Q8 and four in Q15.
+- Five scenario-based multiple-choice knowledge items (Q9-Q13) with one correct answer each, used to build a score out of five.
+
+## Development
+- A generative AI tool was used to help draft the items, and the group reviewed them. This is stated in the AI usage declaration.
+- Email collection was switched off, so responses are anonymous.
+
+## Pilot and revisions
+- The questionnaire was tested with two classmates before distribution. They completed it independently and commented on the clarity of questions, the response options and the structure.
+- The pilot suggested a possible social desirability effect on items about independent thinking and verification of AI output, which may have been influenced by being asked by classmates.
+- No changes were made. The group judged the issue to be specific to the pilot circumstances and not a problem with the wording, structure or technical set-up.
+- Details are in `pilot-study/pilot_report.md`.
+
+## Distribution
+The questionnaire was distributed on 8 December 2026 through the group's class section and additional AAU student groups, and it closed on 11 December 2026.
+
+## Final version
+The exact questionnaire as shown to respondents is in `instruments/questionnaire_final.pdf`. The answer key is kept separately in `analysis/answer_key_and_scoring.md`.
