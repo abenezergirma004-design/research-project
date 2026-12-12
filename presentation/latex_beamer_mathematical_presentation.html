@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Information Literacy & Responsible Generative AI Use at AAU — Group 5</title>
+
+  <!-- Tailwind CSS for responsive layout utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Academic Serif & Monospace Fonts (Computer Modern / STIX aesthetic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- KaTeX for crisp LaTeX mathematical typesetting -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --paper: #FAF9F6;
+      --paper-alt: #F3F1EC;
+      --ink: #1A1C20;
+      --ink-muted: #4A505C;
+      --navy: #1B365D;
+      --navy-light: #EAF0F6;
+      --burgundy: #8B1E3F;
+      --burgundy-light: #F9EEF1;
+      --rule: #D6D3CB;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background-color: #E5E3DC;
+      color: var(--ink);
+      font-family: 'STIX Two Text', 'Crimson Pro', Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif-academic {
+      font-family: 'STIX Two Text', 'Crimson Pro', Georgia, serif;
+    }
+
+    .font-mono-academic {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    /* Main Deck Shell */
+    #deck-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+      background-color: var(--paper);
+      overflow: hidden;
+    }
+
+    /* Beamer Header Bar */
+    .beamer-header {
+      background-color: var(--navy);
+      color: #FAF9F6;
+      border-bottom: 2px solid var(--burgundy);
+      flex-shrink: 0;
+    }
+
+    .sec-crumb {
+      opacity: 0.55;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .sec-crumb:hover {
+      opacity: 0.85;
+    }
+
+    .sec-crumb.active {
+      opacity: 1;
+      font-weight: 600;
+      border-bottom-color: #F3D5DE;
+    }
+
+    /* Slide Viewport */
+    #slide-viewport {
+      flex: 1;
+      position: relative;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 1.5rem 1.75rem;
+    }
+
+    @media (min-width: 1024px) {
+      #slide-viewport {
+        align-items: center;
+        padding: 1.75rem 3rem;
+      }
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1140px;
+      animation: fadeSlide 0.22s ease-out;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* LaTeX Beamer Title & Rules */
+    .slide-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      font-weight: 600;
+    }
+
+    .slide-title {
+      font-size: clamp(1.45rem, 2.5vw, 2.05rem);
+      line-height: 1.2;
+      font-weight: 700;
+      color: var(--navy);
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.55rem;
+      margin-top: 0.2rem;
+      margin-bottom: 1.15rem;
+    }
+
+    /* Mathematical Boxes (Theorem / Definition / Proposition / Remark) */
+    .math-box {
+      background: #FFFFFF;
+      border: 1px solid var(--rule);
+      border-left: 3.5px solid var(--navy);
+      border-radius: 4px;
+      padding: 0.9rem 1.15rem;
+    }
+
+    .math-box.burgundy {
+      border-left-color: var(--burgundy);
+      background: #FFFCFD;
+    }
+
+    .math-box.subtle {
+      background: var(--paper-alt);
+      border-left-color: var(--ink-muted);
+    }
+
+    .math-box-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--navy);
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .math-box.burgundy .math-box-title {
+      color: var(--burgundy);
+    }
+
+    /* Academic Tables (Booktabs style) */
+    .booktabs {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    .booktabs thead tr {
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      background-color: var(--paper-alt);
+    }
+
+    .booktabs th {
+      text-align: left;
+      padding: 0.5rem 0.65rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .booktabs td {
+      padding: 0.48rem 0.65rem;
+      border-bottom: 1px solid #E6E3DC;
+      vertical-align: top;
+    }
+
+    .booktabs tbody tr:last-child {
+      border-bottom: 2px solid var(--ink);
+    }
+
+    /* Footer Bar */
+    .beamer-footer {
+      background-color: var(--paper-alt);
+      border-top: 1px solid var(--rule);
+      flex-shrink: 0;
+    }
+
+    .progress-track {
+      height: 3px;
+      background-color: #DCD9D0;
+      width: 100%;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--burgundy);
+      transition: width 0.25s ease;
+    }
+
+    /* 10-Min Mode Badge */
+    .ten-min-banner {
+      display: none;
+      background-color: var(--burgundy-light);
+      border: 1px solid #E5B8C6;
+      color: var(--burgundy);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 4px;
+      margin-bottom: 0.75rem;
+    }
+
+    body.ten-min-active .slide[data-merge-note] .ten-min-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Overview Modal */
+    #overview-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 28, 32, 0.78);
+      backdrop-filter: blur(3px);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    #overview-modal.open {
+      display: flex;
+    }
+
+    .overview-card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 0.7rem 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+
+    .overview-card:hover {
+      border-color: var(--navy);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(27, 54, 93, 0.08);
+    }
+
+    .overview-card.current {
+      border: 2px solid var(--burgundy);
+      background: var(--burgundy-light);
+    }
+
+    /* KaTeX slight sizing adjustment for harmony with STIX Two */
+    .katex {
+      font-size: 1.02em;
+    }
+  </style>
+</head>
+<body>
+  <div id="deck-shell">
+    <!-- ==================== BEAMER HEADER BAR ==================== -->
+    <header class="beamer-header px-4 md:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-3 md:gap-5 overflow-x-auto py-0.5 font-mono-academic">
+        <button class="sec-crumb whitespace-nowrap pb-0.5" data-jump="1" data-sec="I">I. Background</button>
+        <button class="sec-crumb whitespace-nowrap pb-0.5" data-jump="7" data-sec="II">II. Method</button>
+        <button class="sec-crumb whitespace-nowrap pb-0.5" data-jump="12" data-sec="III">III. Results</button>
+        <button class="sec-crumb whitespace-nowrap pb-0.5" data-jump="17" data-sec="IV">IV. Interpretation</button>
+        <button class="sec-crumb whitespace-nowrap pb-0.5" data-jump="18" data-sec="V">V. Conclusion</button>
+        <button class="sec-crumb whitespace-nowrap pb-0.5" data-jump="21" data-sec="B">Appendix</button>
+      </div>
+
+      <div class="flex items-center gap-2 font-mono-academic">
+        <button id="btn-ten-min" title="Highlight slides merged in 10-minute version (2→1, 9→8, 15→14)"
+          class="px-2.5 py-1 rounded border border-white/30 hover:bg-white/10 transition text-[11px] flex items-center gap-1.5">
+          <span id="ten-min-dot" class="w-2 h-2 rounded-full bg-white/40 inline-block"></span>
+          10-Min Mode
+        </button>
+        <button id="btn-overview" title="Slide Grid Overview (G)"
+          class="px-2.5 py-1 rounded border border-white/30 hover:bg-white/10 transition text-[11px]">
+          Grid [G]
+        </button>
+        <button id="btn-fullscreen" title="Toggle Fullscreen (F)"
+          class="px-2.5 py-1 rounded border border-white/30 hover:bg-white/10 transition text-[11px] hidden sm:inline-block">
+          Full [F]
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== SLIDE VIEWPORT ==================== -->
+    <main id="slide-viewport">
+
+      <!-- SLIDE 1: TITLE -->
+      <section class="slide active" data-slide="1" data-sec="I" data-presenter="Abiy" data-title="Title Slide">
+        <div class="border-t-4 border-[#1B365D] bg-white border border-[#D6D3CB] rounded-md p-6 md:p-10 shadow-sm">
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-5 pb-3 border-b border-[#E6E3DC]">
+            <span class="font-mono-academic text-xs uppercase tracking-widest text-[#8B1E3F] font-semibold">
+              Addis Ababa University · School of Information Science
+            </span>
+            <span class="font-mono-academic text-xs text-[#4A505C]">
+              Research &amp; Technical Writing · December 2026
+            </span>
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-[#1B365D] leading-tight mb-4">
+            Digital Information Literacy and Responsible Generative AI Use Among Information Science Students at Addis Ababa University
+          </h1>
+          <p class="text-base md:text-lg italic text-[#4A505C] mb-6">
+            A Quantitative Cross-Sectional Study Comparing Tested Evaluation Knowledge with Self-Reported Academic Practice
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 py-4 border-y border-[#E6E3DC] mb-6 text-sm md:text-base">
+            <div>
+              <div class="font-mono-academic text-[11px] uppercase tracking-wider text-[#4A505C] mb-1">Group 5 Authors</div>
+              <div class="font-semibold text-[#1A1C20]">
+                Abiy Getahun · Abenezer Girma · Beakal Eliyas · Nathnael Esatu · Sofonias Asfaw
+              </div>
+            </div>
+            <div class="md:text-right">
+              <div class="font-mono-academic text-[11px] uppercase tracking-wider text-[#4A505C] mb-1">Instructor &amp; Repository</div>
+              <div class="font-semibold text-[#1A1C20]">Dr. Ermias Abebe Kassa</div>
+              <div class="font-mono-academic text-xs text-[#1B365D] mt-0.5">github.com/abenezergirma004-design/research-project</div>
+            </div>
+          </div>
+
+          <!-- Empirical Summary Strip -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="bg-[#FAF9F6] border border-[#D6D3CB] rounded p-3 text-center">
+              <div class="font-mono-academic text-xs text-[#4A505C]">Valid Sample Size</div>
+              <div class="text-xl font-bold text-[#1B365D] mt-0.5">$N = 26$ <span class="text-xs font-normal text-[#4A505C]">($n_{\text{scored}}=24$)</span></div>
+            </div>
+            <div class="bg-[#FAF9F6] border border-[#D6D3CB] rounded p-3 text-center">
+              <div class="font-mono-academic text-xs text-[#4A505C]">Mean Knowledge Score</div>
+              <div class="text-xl font-bold text-[#1B365D] mt-0.5">$\bar{S} = 3.58 / 5$ <span class="text-xs font-normal text-[#4A505C]">($s = 1.35$)</span></div>
+            </div>
+            <div class="bg-[#F9EEF1] border border-[#E5B8C6] rounded p-3 text-center">
+              <div class="font-mono-academic text-xs text-[#8B1E3F]">Frequent AI Use</div>
+              <div class="text-xl font-bold text-[#8B1E3F] mt-0.5">$96.2\%$ <span class="text-xs font-normal text-[#4A505C]">(Daily / Weekly)</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: OUTLINE -->
+      <section class="slide" data-slide="2" data-sec="I" data-presenter="Abiy" data-title="Outline" data-merge-note="10-Min Mode: Merge Slide 2 into Slide 1">
+        <div class="ten-min-banner">⏱ 10-Min Mode Note: Merge this outline briefly into Slide 1.</div>
+        <div class="slide-kicker">Section I · Overview</div>
+        <h2 class="slide-title">Presentation Outline</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-3 mb-5">
+          <div class="math-box">
+            <div class="font-mono-academic text-xs text-[#8B1E3F] font-semibold">Part I · Slides 3–6</div>
+            <div class="font-bold text-[#1B365D] text-base mt-1 mb-1.5">Background &amp; Problem</div>
+            <p class="text-sm text-[#4A505C]">Fluency vs. accuracy, ACRL &amp; UNESCO frameworks, AAU gap, RQs.</p>
+            <div class="font-mono-academic text-[11px] text-[#1B365D] mt-2 pt-2 border-t border-[#E6E3DC]">Abenezer, Abiy</div>
+          </div>
+          <div class="math-box">
+            <div class="font-mono-academic text-xs text-[#8B1E3F] font-semibold">Part II · Slides 7–11</div>
+            <div class="font-bold text-[#1B365D] text-base mt-1 mb-1.5">Methodology</div>
+            <p class="text-sm text-[#4A505C]">Cross-sectional survey, 15-item form, pilot, ethics, formal analysis.</p>
+            <div class="font-mono-academic text-[11px] text-[#1B365D] mt-2 pt-2 border-t border-[#E6E3DC]">Natnael, Beakal, Sofonias</div>
+          </div>
+          <div class="math-box burgundy">
+            <div class="font-mono-academic text-xs text-[#8B1E3F] font-semibold">Part III · Slides 12–16</div>
+            <div class="font-bold text-[#8B1E3F] text-base mt-1 mb-1.5">Empirical Results</div>
+            <p class="text-sm text-[#4A505C]">AI use, editing/checking, 5-item test, say-vs-know, training gap.</p>
+            <div class="font-mono-academic text-[11px] text-[#8B1E3F] mt-2 pt-2 border-t border-[#E5B8C6]">Natnael, Sofonias</div>
+          </div>
+          <div class="math-box">
+            <div class="font-mono-academic text-xs text-[#8B1E3F] font-semibold">Part IV · Slide 17</div>
+            <div class="font-bold text-[#1B365D] text-base mt-1 mb-1.5">Interpretation</div>
+            <p class="text-sm text-[#4A505C]">Descriptive bounds, awareness vs. action, prior literature links.</p>
+            <div class="font-mono-academic text-[11px] text-[#1B365D] mt-2 pt-2 border-t border-[#E6E3DC]">Abenezer</div>
+          </div>
+          <div class="math-box">
+            <div class="font-mono-academic text-xs text-[#8B1E3F] font-semibold">Part V · Slides 18–20</div>
+            <div class="font-bold text-[#1B365D] text-base mt-1 mb-1.5">Conclusion &amp; Limits</div>
+            <p class="text-sm text-[#4A505C]">Answers to RQs, 4 recommendations, honest limits, Q&amp;A.</p>
+            <div class="font-mono-academic text-[11px] text-[#1B365D] mt-2 pt-2 border-t border-[#E6E3DC]">Abiy, Beakal</div>
+          </div>
+        </div>
+
+        <div class="math-box subtle text-sm flex flex-wrap justify-between items-center gap-2">
+          <span><strong>Appendix / Backup Slides (21–23):</strong> Knowledge Answer Key &amp; Score Histogram, Full Likert Tables, Reproducibility &amp; AI Declaration.</span>
+          <button onclick="goToSlide(21)" class="font-mono-academic text-xs px-2.5 py-1 rounded bg-[#1B365D] text-white hover:opacity-90">Jump to Backup →</button>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: WHY THIS TOPIC -->
+      <section class="slide" data-slide="3" data-sec="I" data-presenter="Abenezer" data-title="Why This Topic">
+        <div class="slide-kicker">Section I · Background</div>
+        <h2 class="slide-title">Why This Topic: The Fluency–Accuracy Gap</h2>
+
+        <div class="math-box burgundy mb-5">
+          <div class="math-box-title">Proposition 1.1 (The Credibility Paradox)</div>
+          <p class="text-base md:text-lg mb-2">
+            For any generative AI output $y$, high linguistic fluency $F(y)$ does not imply factual accuracy $A(y)$:
+          </p>
+          <div class="text-center py-2 text-lg md:text-xl font-semibold text-[#8B1E3F]">
+            $$F(y) \;\not\Rightarrow\; A(y)$$
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="math-box">
+            <div class="math-box-title">1. Routine Adoption</div>
+            <p class="text-sm md:text-base text-[#4A505C]">
+              Tools like ChatGPT, Claude, and Gemini are now embedded in university workflows for explaining concepts, summarising readings, and coding.
+            </p>
+          </div>
+          <div class="math-box">
+            <div class="math-box-title">2. Confident Hallucinations</div>
+            <p class="text-sm md:text-base text-[#4A505C]">
+              AI outputs adopt polished academic prose even when fabricating references, misstating facts, or making unsupported claims.
+            </p>
+          </div>
+          <div class="math-box">
+            <div class="math-box-title">3. Evaluation Imperative</div>
+            <p class="text-sm md:text-base text-[#4A505C]">
+              Students cannot treat presentation quality as evidence; they must actively verify claims, trace citations, and disclose AI assistance.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: KEY CONCEPTS & EARLIER RESEARCH -->
+      <section class="slide" data-slide="4" data-sec="I" data-presenter="Abenezer" data-title="Key Concepts & Earlier Research">
+        <div class="slide-kicker">Section I · Literature &amp; Frameworks</div>
+        <h2 class="slide-title">Key Concepts and Earlier Research</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <div class="math-box">
+            <div class="math-box-title">Definition 1.1 · Information Literacy (ACRL, 2015)</div>
+            <p class="text-sm md:text-base text-[#4A505C]">
+              Discovering information across sources, understanding how it is produced and valued, and using it ethically to create new knowledge.
+            </p>
+          </div>
+          <div class="math-box">
+            <div class="math-box-title">Definition 1.2 · Digital Literacy (Law et al., 2018)</div>
+            <p class="text-sm md:text-base text-[#4A505C]">
+              Accessing, managing, evaluating, and creating information with digital tools. Crucially:
+              <span class="font-semibold text-[#1B365D]">$\text{Tool Skill} \not\Rightarrow \text{Evaluation Skill}$.</span>
+            </p>
+          </div>
+        </div>
+
+        <table class="booktabs">
+          <thead>
+            <tr>
+              <th style="width: 24%;">Prior Study</th>
+              <th style="width: 18%;">Sample</th>
+              <th style="width: 58%;">Key Finding &amp; Gap Addressed</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold text-[#1B365D]">Marchese &amp; Marchese (2026)</td>
+              <td class="font-mono-academic text-xs">$n = 250$ undergrads</td>
+              <td>Students hold conflicting views on acceptable AI use and academic integrity; <em>how</em> AI is used matters as much as <em>whether</em> it is used.</td>
+            </tr>
+            <tr>
+              <td class="font-semibold text-[#8B1E3F]">Hossain et al. (2026)</td>
+              <td class="font-mono-academic text-xs">$n = 437$ LIS students (5 African nations)</td>
+              <td>Recommended integrating AI literacy training into African LIS programmes. <strong>Gap:</strong> $\text{Ethiopia} \notin \text{Sample}$.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SLIDE 5: PROBLEM STATEMENT -->
+      <section class="slide" data-slide="5" data-sec="I" data-presenter="Abiy" data-title="Problem Statement">
+        <div class="slide-kicker">Section I · Problem Formulation</div>
+        <h2 class="slide-title">Problem Statement: Knowing Concepts vs. Applying Them</h2>
+
+        <div class="math-box burgundy mb-5">
+          <div class="math-box-title">Empirical Gap Formulation</div>
+          <div class="text-center py-2 text-lg md:text-xl font-semibold text-[#8B1E3F]">
+            $$\text{Knows}(\text{verification concept}) \;\not\Rightarrow\; \text{Applies}(\text{verification in AI assignments})$$
+          </div>
+          <p class="text-sm md:text-base text-[#4A505C] text-center">
+            For Information Science students, source evaluation is taught in class—yet classroom knowledge does not automatically transfer to generative AI workflows.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="math-box">
+            <div class="math-box-title">Why Separate Measurement Is Needed</div>
+            <p class="text-sm md:text-base text-[#4A505C]">
+              Informal observation cannot reveal how many students verify citations or follow rules. We must measure <strong>tested knowledge</strong> ($S_i$) and <strong>self-reported practice</strong> ($L_i$) separately so each gap receives the right intervention.
+            </p>
+          </div>
+          <div class="math-box">
+            <div class="math-box-title">Local Context at AAU</div>
+            <p class="text-sm md:text-base text-[#4A505C]">
+              No prior empirical baseline exists for Information Science students at Addis Ababa University. This study compares what students <em>know</em> with what they <em>report doing</em>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: RESEARCH QUESTIONS & OBJECTIVES -->
+      <section class="slide" data-slide="6" data-sec="I" data-presenter="Abiy" data-title="Research Questions & Objectives">
+        <div class="slide-kicker">Section I · Research Scope</div>
+        <h2 class="slide-title">Research Questions and Objectives</h2>
+
+        <div class="math-box subtle mb-4">
+          <div class="math-box-title">General Objective</div>
+          <p class="text-base text-[#1A1C20]">
+            To assess digital information literacy and responsible generative AI use among Information Science students at Addis Ababa University.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="math-box">
+            <div class="font-mono-academic text-xs text-[#1B365D] font-semibold mb-1">Track 1 · Knowledge &amp; Evaluation</div>
+            <div class="font-bold text-base text-[#1B365D] mb-2">Research Question 1 (RQ1)</div>
+            <p class="text-sm md:text-base text-[#1A1C20] mb-3">
+              What knowledge do AAU Information Science students demonstrate about evaluating AI-generated academic information, verifying references, and applying citation/acknowledgment practices?
+            </p>
+            <div class="text-xs md:text-sm text-[#4A505C] pt-2 border-t border-[#E6E3DC]">
+              <strong>Specific Objective 1:</strong> Assess students' knowledge of evaluating AI output, verifying references, and acknowledging AI use.
+            </div>
+          </div>
+
+          <div class="math-box burgundy">
+            <div class="font-mono-academic text-xs text-[#8B1E3F] font-semibold mb-1">Track 2 · Reported Academic Practice</div>
+            <div class="font-bold text-base text-[#8B1E3F] mb-2">Research Question 2 (RQ2)</div>
+            <p class="text-sm md:text-base text-[#1A1C20] mb-3">
+              How do AAU Information Science students report using generative AI tools when completing academic assignments?
+            </p>
+            <div class="text-xs md:text-sm text-[#4A505C] pt-2 border-t border-[#E5B8C6]">
+              <strong>Specific Objective 2:</strong> Examine reported AI tools, frequency, purposes, editing habits, and supporting challenges/training needs.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: RESEARCH DESIGN & SAMPLING -->
+      <section class="slide" data-slide="7" data-sec="II" data-presenter="Natnael" data-title="Research Design & Sampling">
+        <div class="slide-kicker">Section II · Methodology</div>
+        <h2 class="slide-title">Research Design and Sampling Strategy</h2>
+
+        <table class="booktabs mb-5">
+          <thead>
+            <tr>
+              <th style="width: 28%;">Methodological Dimension</th>
+              <th style="width: 72%;">Specification</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold text-[#1B365D]">Design</td>
+              <td>Quantitative, descriptive, cross-sectional survey capturing a single-time snapshot at $t_0$ (Dec 2026).</td>
+            </tr>
+            <tr>
+              <td class="font-semibold text-[#1B365D]">Target Population ($\mathcal{U}$)</td>
+              <td>Undergraduate Information Science students at Addis Ababa University.</td>
+            </tr>
+            <tr>
+              <td class="font-semibold text-[#8B1E3F]">Sampling Mechanism</td>
+              <td>Non-probability <strong>convenience sampling</strong> distributed via the group's class section and additional AAU student groups.</td>
+            </tr>
+            <tr>
+              <td class="font-semibold text-[#1B365D]">Analytical Scope</td>
+              <td>Strictly descriptive statistics on the observed sample $S \subset \mathcal{U}$; no inferential $p$-values or causal claims.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="math-box subtle text-sm">
+          <strong>Boundary Condition:</strong> Research team members did not participate as respondents. Results characterize the $N=26$ respondents and are not generalized to all AAU students.
+        </div>
+      </section>
+
+      <!-- SLIDE 8: THE QUESTIONNAIRE -->
+      <section class="slide" data-slide="8" data-sec="II" data-presenter="Beakal" data-title="The Questionnaire">
+        <div class="slide-kicker">Section II · Instrument Architecture</div>
+        <h2 class="slide-title">The Questionnaire: Consent + 15 Items in 5 Sections</h2>
+
+        <p class="text-sm md:text-base text-[#4A505C] mb-4">
+          Anonymous Google Forms instrument (~5 min). Opens with a mandatory <strong>Consent Gate</strong>, followed by five structured sections:
+        </p>
+
+        <!-- Horizontal LaTeX Flowchart -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-5">
+          <div class="bg-white border border-[#D6D3CB] rounded p-3.5 flex flex-col justify-between">
+            <div>
+              <div class="font-mono-academic text-[11px] text-[#1B365D] font-semibold">Sec 1 · Q1–Q2</div>
+              <div class="font-bold text-base text-[#1A1C20] mt-1">Demographics</div>
+              <p class="text-xs text-[#4A505C] mt-1">Year of study &amp; gender profile.</p>
+            </div>
+            <div class="font-mono-academic text-[10px] text-[#4A505C] mt-3 pt-2 border-t border-[#E6E3DC]">Single-choice</div>
+          </div>
+
+          <div class="bg-white border border-[#D6D3CB] rounded p-3.5 flex flex-col justify-between">
+            <div>
+              <div class="font-mono-academic text-[11px] text-[#1B365D] font-semibold">Sec 2 · Q3–Q7</div>
+              <div class="font-bold text-base text-[#1A1C20] mt-1">AI Usage (RQ2)</div>
+              <p class="text-xs text-[#4A505C] mt-1">Prior use, tools, frequency, purposes, unedited text.</p>
+            </div>
+            <div class="font-mono-academic text-[10px] text-[#4A505C] mt-3 pt-2 border-t border-[#E6E3DC]">Single &amp; Multi</div>
+          </div>
+
+          <div class="bg-white border border-[#D6D3CB] rounded p-3.5 flex flex-col justify-between">
+            <div>
+              <div class="font-mono-academic text-[11px] text-[#1B365D] font-semibold">Sec 3 · Q8</div>
+              <div class="font-bold text-base text-[#1A1C20] mt-1">Evaluation Habits</div>
+              <p class="text-xs text-[#4A505C] mt-1">5 statements on checking facts, refs &amp; sources.</p>
+            </div>
+            <div class="font-mono-academic text-[10px] text-[#4A505C] mt-3 pt-2 border-t border-[#E6E3DC]">5-pt Likert Grid</div>
+          </div>
+
+          <div class="bg-[#F9EEF1] border-2 border-[#8B1E3F] rounded p-3.5 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="font-mono-academic text-[11px] text-[#8B1E3F] font-bold">Sec 4 · Q9–Q13 ★</div>
+              <div class="font-bold text-base text-[#8B1E3F] mt-1">Knowledge Test</div>
+              <p class="text-xs text-[#1A1C20] mt-1">5 scored scenarios (1 pt each; total $S_i \in \{0,\dots,5\}$).</p>
+            </div>
+            <div class="font-mono-academic text-[10px] text-[#8B1E3F] font-semibold mt-3 pt-2 border-t border-[#E5B8C6]">Objective MCQ</div>
+          </div>
+
+          <div class="bg-white border border-[#D6D3CB] rounded p-3.5 flex flex-col justify-between">
+            <div>
+              <div class="font-mono-academic text-[11px] text-[#1B365D] font-semibold">Sec 5 · Q14–Q15</div>
+              <div class="font-bold text-base text-[#1A1C20] mt-1">Challenges &amp; Rules</div>
+              <p class="text-xs text-[#4A505C] mt-1">Barriers checklist + 4 Likert items on rules &amp; training.</p>
+            </div>
+            <div class="font-mono-academic text-[10px] text-[#4A505C] mt-3 pt-2 border-t border-[#E6E3DC]">Multi &amp; Likert</div>
+          </div>
+        </div>
+
+        <div class="math-box burgundy text-sm">
+          <strong>Five Scored Knowledge Items (Q9–Q13):</strong> (Q9) Verifying an AI citation, (Q10) Handling a confident doubtful answer, (Q11) True statement on AI text, (Q12) Most reliable academic source, (Q13) Unacknowledged AI paragraph.
+        </div>
+      </section>
+
+      <!-- SLIDE 9: PILOT STUDY & ETHICS -->
+      <section class="slide" data-slide="9" data-sec="II" data-presenter="Beakal" data-title="Pilot Study & Ethics" data-merge-note="10-Min Mode: Merge Slide 9 into Slide 8">
+        <div class="ten-min-banner">⏱ 10-Min Mode Note: Merge pilot &amp; ethics summary into Slide 8.</div>
+        <div class="slide-kicker">Section II · Validation &amp; Governance</div>
+        <h2 class="slide-title">Pilot Study and Ethical Safeguards</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="math-box burgundy">
+            <div class="math-box-title">Pilot Test ($n_{\text{pilot}} = 2$ Classmates)</div>
+            <ul class="list-disc pl-5 space-y-2 text-sm md:text-base text-[#1A1C20] mt-2">
+              <li>Completed independently via Google Forms to evaluate wording, options, and flow.</li>
+              <li><strong>Observation:</strong> Potential <em>social desirability bias</em> on verification habits:
+                <div class="my-1.5 text-center text-[#8B1E3F] font-semibold">$$\hat{L}_i^{\text{self-report}} > L_i^{\text{true}}$$</div>
+              </li>
+              <li><strong>Decision:</strong> No structural or wording changes made; bias attributed to peer interpersonal context.</li>
+            </ul>
+          </div>
+
+          <div class="math-box">
+            <div class="math-box-title">Ethical Protocol</div>
+            <ul class="list-disc pl-5 space-y-2 text-sm md:text-base text-[#1A1C20] mt-2">
+              <li><strong>Voluntary &amp; Informed:</strong> Opening consent screen required; participants could exit anytime.</li>
+              <li><strong>Zero PII Collected:</strong> Email collection disabled in Google Forms:
+                <div class="my-1.5 text-center text-[#1B365D] font-semibold">$$\text{PII} = \{\text{Name}, \text{ID}, \text{Email}\} = \emptyset$$</div>
+              </li>
+              <li><strong>Data Hygiene:</strong> Timestamps stripped from both raw and cleaned CSV files before archiving.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: DATA COLLECTION -->
+      <section class="slide" data-slide="10" data-sec="II" data-presenter="Natnael" data-title="Data Collection">
+        <div class="slide-kicker">Section II · Fieldwork</div>
+        <h2 class="slide-title">Data Collection Funnel: 26 Valid Responses</h2>
+
+        <div class="flex flex-wrap justify-between items-center bg-[#F3F1EC] border border-[#D6D3CB] rounded px-4 py-2 mb-4 text-xs md:text-sm font-mono-academic">
+          <span><strong>Timeline:</strong> Sent 8 Dec 2026 → Closed 11 Dec 2026</span>
+          <span class="text-[#1B365D]">All 26 valid respondents consented &amp; used AI</span>
+        </div>
+
+        <!-- Clean SVG Funnel Diagram -->
+        <div class="bg-white border border-[#D6D3CB] rounded p-4">
+          <svg viewBox="0 0 820 270" class="w-full h-auto max-h-[300px]" role="img" aria-label="Data collection funnel from 27 raw responses to 26 valid and 24 completely scored">
+            <!-- Stage 1 -->
+            <rect x="60" y="10" width="700" height="46" rx="4" fill="#1B365D"/>
+            <text x="85" y="39" fill="#FAF9F6" font-family="STIX Two Text, serif" font-size="16" font-weight="600">1. Raw Google Forms Submissions Received</text>
+            <text x="735" y="39" text-anchor="end" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700">N_raw = 27</text>
+
+            <!-- Arrow 1 -->
+            <line x1="410" y1="56" x2="410" y2="74" stroke="#8B1E3F" stroke-width="2"/>
+            <polygon points="405,71 415,71 410,78" fill="#8B1E3F"/>
+
+            <!-- Stage 2: Exclusion -->
+            <rect x="130" y="78" width="560" height="42" rx="4" fill="#F9EEF1" stroke="#8B1E3F" stroke-width="1.5"/>
+            <text x="155" y="104" fill="#8B1E3F" font-family="STIX Two Text, serif" font-size="15" font-weight="600">2. Excluded: Research Team Test Entry (Response #1) · 0 Declined · 0 Non-AI</text>
+            <text x="670" y="104" text-anchor="end" fill="#8B1E3F" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700">− 1</text>
+
+            <!-- Arrow 2 -->
+            <line x1="410" y1="120" x2="410" y2="138" stroke="#1B365D" stroke-width="2"/>
+            <polygon points="405,135 415,135 410,142" fill="#1B365D"/>
+
+            <!-- Stage 3: Valid Sample -->
+            <rect x="180" y="142" width="460" height="48" rx="4" fill="#8B1E3F"/>
+            <text x="205" y="172" fill="#FAF9F6" font-family="STIX Two Text, serif" font-size="16" font-weight="700">3. Valid Analysed Sample (cleaned_responses.csv)</text>
+            <text x="618" y="172" text-anchor="end" fill="#FAF9F6" font-family="JetBrains Mono, monospace" font-size="19" font-weight="700">N = 26</text>
+
+            <!-- Arrow 3 -->
+            <line x1="410" y1="190" x2="410" y2="208" stroke="#4A505C" stroke-width="2" stroke-dasharray="4,3"/>
+            <polygon points="405,205 415,205 410,212" fill="#4A505C"/>
+
+            <!-- Stage 4: Complete Knowledge Score -->
+            <rect x="230" y="212" width="360" height="42" rx="4" fill="#F3F1EC" stroke="#1B365D" stroke-width="1.5"/>
+            <text x="252" y="238" fill="#1A1C20" font-family="STIX Two Text, serif" font-size="14.5" font-weight="600">4. Complete 5-Item Knowledge Scores (2 partial)</text>
+            <text x="570" y="238" text-anchor="end" fill="#1B365D" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700">n = 24</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: DATA ANALYSIS METHODS -->
+      <section class="slide" data-slide="11" data-sec="II" data-presenter="Sofonias" data-title="Data Analysis Methods">
+        <div class="slide-kicker">Section II · Mathematical Formulation</div>
+        <h2 class="slide-title">Descriptive Data Analysis Methods</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <div class="math-box">
+            <div class="math-box-title">1. Pairwise Item Proportion</div>
+            <p class="text-xs text-[#4A505C] mb-1">Missing values excluded per item only (blank $\neq$ incorrect):</p>
+            <div class="text-center py-1 text-base">
+              $$\hat{p}_j = \frac{1}{n_j}\sum_{i=1}^{n_j} \mathbb{I}(x_{ij} = c)$$
+            </div>
+          </div>
+
+          <div class="math-box">
+            <div class="math-box-title">2. Composite Knowledge Score ($n=24$)</div>
+            <p class="text-xs text-[#4A505C] mb-1">Sum of binary items Q9–Q13 for complete cases:</p>
+            <div class="text-center py-1 text-base">
+              $$S_i = \sum_{j=9}^{13} k_{i,j} \in \{0,1,2,3,4,5\}$$
+            </div>
+            <p class="text-xs text-[#4A505C] text-center">Levels: Low $[0,1]$, Medium $[2,3]$, High $[4,5]$; reported with $\bar{S}, s, \text{med}$.</p>
+          </div>
+
+          <div class="math-box">
+            <div class="math-box-title">3. Likert Collapse Mapping</div>
+            <p class="text-xs text-[#4A505C] mb-1">5-point ordinal scale grouped for small-$N$ clarity:</p>
+            <div class="text-center py-1 text-sm">
+              $$g(L) = \begin{cases} \text{Disagree} & L \in \{1,2\} \\ \text{Neutral} & L = 3 \\ \text{Agree} & L \in \{4,5\} \end{cases}$$
+            </div>
+          </div>
+
+          <div class="math-box burgundy">
+            <div class="math-box-title">4. "Say vs. Know" Conditional Accuracy</div>
+            <p class="text-xs text-[#4A505C] mb-1">Descriptive cross-check of self-report $L_m$ vs. item $k_j$:</p>
+            <div class="text-center py-1 text-sm">
+              $$\hat{P}(k_j = 1 \mid L_m \ge 4) \quad \text{vs.} \quad \hat{P}(k_j = 1 \mid L_m < 4)$$
+            </div>
+          </div>
+        </div>
+
+        <div class="math-box subtle text-xs md:text-sm flex flex-wrap justify-between items-center gap-2">
+          <span><strong>Reproducible Pipeline:</strong> Cleaned in Google Sheets; computed via Python (<code class="font-mono-academic">pandas</code>) script <code class="font-mono-academic text-[#1B365D]">analysis/analyze_responses.py</code>.</span>
+          <span class="font-mono-academic text-[#8B1E3F] font-semibold">Descriptive Only · No p-values</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: RESULTS - RESPONDENTS & AI USE (RQ2) -->
+      <section class="slide" data-slide="12" data-sec="III" data-presenter="Natnael" data-title="Results: Respondents & AI Use (RQ2)">
+        <div class="slide-kicker">Section III · Empirical Results (RQ2)</div>
+        <h2 class="slide-title">96.2% Use AI Daily or Weekly; 84.6% Are Third-Year Students</h2>
+
+        <!-- KPI Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-4 text-center">
+          <div class="bg-white border border-[#D6D3CB] rounded p-2.5">
+            <div class="text-xl font-bold text-[#1B365D]">84.6%</div>
+            <div class="text-[11px] font-mono-academic text-[#4A505C]">Year 3 (22/26)</div>
+          </div>
+          <div class="bg-white border border-[#D6D3CB] rounded p-2.5">
+            <div class="text-xl font-bold text-[#1B365D]">73.1%</div>
+            <div class="text-[11px] font-mono-academic text-[#4A505C]">Male (19/26)</div>
+          </div>
+          <div class="bg-[#F9EEF1] border border-[#E5B8C6] rounded p-2.5">
+            <div class="text-xl font-bold text-[#8B1E3F]">96.2%</div>
+            <div class="text-[11px] font-mono-academic text-[#8B1E3F]">Daily/Weekly</div>
+          </div>
+          <div class="bg-white border border-[#D6D3CB] rounded p-2.5">
+            <div class="text-xl font-bold text-[#1B365D]">92.3%</div>
+            <div class="text-[11px] font-mono-academic text-[#4A505C]">ChatGPT (24)</div>
+          </div>
+          <div class="bg-white border border-[#D6D3CB] rounded p-2.5 col-span-2 sm:col-span-1">
+            <div class="text-xl font-bold text-[#1B365D]">80.8%</div>
+            <div class="text-[11px] font-mono-academic text-[#4A505C]">Claude (21)</div>
+          </div>
+        </div>
+
+        <!-- SVG Horizontal Bar Chart of Purposes -->
+        <div class="bg-white border border-[#D6D3CB] rounded p-4">
+          <div class="flex justify-between items-center mb-2">
+            <span class="font-bold text-sm text-[#1B365D]">Figure 1. Reported Purposes of Generative AI Use in Assignments (Multiple Response, $N = 26$)</span>
+            <span class="font-mono-academic text-[11px] text-[#4A505C]">Copilot 26.9% · Other tools 42.3%</span>
+          </div>
+          <svg viewBox="0 0 820 225" class="w-full h-auto" role="img" aria-label="Bar chart of AI usage purposes">
+            <!-- Grid lines -->
+            <line x1="250" y1="10" x2="250" y2="205" stroke="#1A1C20" stroke-width="1"/>
+            <line x1="370" y1="10" x2="370" y2="205" stroke="#E6E3DC" stroke-dasharray="3,3"/>
+            <line x1="490" y1="10" x2="490" y2="205" stroke="#E6E3DC" stroke-dasharray="3,3"/>
+            <line x1="610" y1="10" x2="610" y2="205" stroke="#E6E3DC" stroke-dasharray="3,3"/>
+            <line x1="730" y1="10" x2="730" y2="205" stroke="#E6E3DC" stroke-dasharray="3,3"/>
+
+            <!-- Bar 1: Explaining concepts 88.5% (23) -->
+            <text x="240" y="34" text-anchor="end" font-size="14" fill="#1A1C20" font-weight="600">Explaining difficult concepts</text>
+            <rect x="250" y="18" width="424.8" height="22" rx="2" fill="#8B1E3F"/>
+            <text x="683" y="34" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#8B1E3F">88.5% (23)</text>
+
+            <!-- Bar 2: Summarising 73.1% (19) -->
+            <text x="240" y="66" text-anchor="end" font-size="14" fill="#1A1C20" font-weight="600">Summarizing articles or notes</text>
+            <rect x="250" y="50" width="350.9" height="22" rx="2" fill="#1B365D"/>
+            <text x="609" y="66" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#1B365D">73.1% (19)</text>
+
+            <!-- Bar 3: Coding 65.4% (17) -->
+            <text x="240" y="98" text-anchor="end" font-size="14" fill="#1A1C20">Coding or technical help</text>
+            <rect x="250" y="82" width="313.9" height="22" rx="2" fill="#1B365D"/>
+            <text x="572" y="98" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#1B365D">65.4% (17)</text>
+
+            <!-- Bar 4: Finding references 57.7% (15) -->
+            <text x="240" y="130" text-anchor="end" font-size="14" fill="#1A1C20">Finding references or sources</text>
+            <rect x="250" y="114" width="277.0" height="22" rx="2" fill="#4A6B8A"/>
+            <text x="535" y="130" font-family="JetBrains Mono, monospace" font-size="13" fill="#1A1C20">57.7% (15)</text>
+
+            <!-- Bar 5: Writing / paraphrasing 50.0% (13) -->
+            <text x="240" y="162" text-anchor="end" font-size="14" fill="#1A1C20">Writing or paraphrasing text</text>
+            <rect x="250" y="146" width="240.0" height="22" rx="2" fill="#4A6B8A"/>
+            <text x="498" y="162" font-family="JetBrains Mono, monospace" font-size="13" fill="#1A1C20">50.0% (13)</text>
+
+            <!-- Bar 6: Other 11.5% (3) -->
+            <text x="240" y="194" text-anchor="end" font-size="14" fill="#4A505C">Other purposes</text>
+            <rect x="250" y="178" width="55.2" height="22" rx="2" fill="#94A3B8"/>
+            <text x="313" y="194" font-family="JetBrains Mono, monospace" font-size="13" fill="#4A505C">11.5% (3)</text>
+
+            <!-- Axis ticks -->
+            <text x="250" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#4A505C">0%</text>
+            <text x="370" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#4A505C">25%</text>
+            <text x="490" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#4A505C">50%</text>
+            <text x="610" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#4A505C">75%</text>
+            <text x="730" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#4A505C">100%</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- SLIDE 13: RESULTS - EDITING & CHECKING HABITS -->
+      <section class="slide" data-slide="13" data-sec="III" data-presenter="Sofonias" data-title="Results: Editing & Checking Habits">
+        <div class="slide-kicker">Section III · Empirical Results (RQ1 &amp; RQ2)</div>
+        <h2 class="slide-title">26.9% Submit Unedited AI Text Often or Always</h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- Chart A: Unedited Submission -->
+          <div class="bg-white border border-[#D6D3CB] rounded p-4">
+            <div class="font-bold text-sm text-[#8B1E3F] mb-1">Panel A. Submitting Unedited AI Text ($N = 26$)</div>
+            <p class="text-xs text-[#4A505C] mb-3">Combined Often + Always = <strong>26.9% (7/26)</strong>; Never = 26.9% (7/26).</p>
+            <svg viewBox="0 0 420 220" class="w-full h-auto" role="img" aria-label="Unedited submission bar chart">
+              <line x1="95" y1="10" x2="95" y2="185" stroke="#1A1C20" stroke-width="1"/>
+              <!-- Never 26.9% (7) -->
+              <text x="86" y="42" text-anchor="end" font-size="13.5" fill="#1A1C20">Never</text>
+              <rect x="95" y="24" width="129" height="26" rx="2" fill="#1B365D"/>
+              <text x="232" y="42" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600" fill="#1B365D">26.9% (7)</text>
+              <!-- Sometimes 46.2% (12) -->
+              <text x="86" y="84" text-anchor="end" font-size="13.5" fill="#1A1C20">Sometimes</text>
+              <rect x="95" y="66" width="221.8" height="26" rx="2" fill="#4A6B8A"/>
+              <text x="325" y="84" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600" fill="#1A1C20">46.2% (12)</text>
+              <!-- Often 15.4% (4) -->
+              <text x="86" y="126" text-anchor="end" font-size="13.5" font-weight="600" fill="#8B1E3F">Often</text>
+              <rect x="95" y="108" width="73.9" height="26" rx="2" fill="#8B1E3F"/>
+              <text x="177" y="126" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#8B1E3F">15.4% (4)</text>
+              <!-- Always 11.5% (3) -->
+              <text x="86" y="168" text-anchor="end" font-size="13.5" font-weight="600" fill="#8B1E3F">Always</text>
+              <rect x="95" y="150" width="55.2" height="26" rx="2" fill="#8B1E3F"/>
+              <text x="158" y="168" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#8B1E3F">11.5% (3)</text>
+
+              <text x="95" y="205" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4A505C">0%</text>
+              <text x="215" y="205" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4A505C">25%</text>
+              <text x="335" y="205" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4A505C">50%</text>
+            </svg>
+          </div>
+
+          <!-- Chart B: Self-Reported Verification Agree % -->
+          <div class="bg-white border border-[#D6D3CB] rounded p-4">
+            <div class="font-bold text-sm text-[#1B365D] mb-1">Panel B. Self-Reported Verification — Agree % ($N = 26$)</div>
+            <p class="text-xs text-[#4A505C] mb-3">Comparing multiple sources is the weakest reported habit (<strong>46.2%</strong>).</p>
+            <svg viewBox="0 0 460 220" class="w-full h-auto" role="img" aria-label="Self-reported verification agreement percentages">
+              <line x1="175" y1="10" x2="175" y2="188" stroke="#1A1C20" stroke-width="1"/>
+              <!-- Confident errors 80.8% -->
+              <text x="166" y="34" text-anchor="end" font-size="12.5" fill="#1A1C20">Know confident errors</text>
+              <rect x="175" y="18" width="177.8" height="22" rx="2" fill="#1B365D"/>
+              <text x="360" y="34" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#1B365D">80.8% (21)</text>
+              <!-- Check refs 73.1% -->
+              <text x="166" y="68" text-anchor="end" font-size="12.5" fill="#1A1C20">Check AI references</text>
+              <rect x="175" y="52" width="160.8" height="22" rx="2" fill="#1B365D"/>
+              <text x="343" y="68" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#1B365D">73.1% (19)</text>
+              <!-- Check facts 69.2% -->
+              <text x="166" y="102" text-anchor="end" font-size="12.5" fill="#1A1C20">Check AI facts</text>
+              <rect x="175" y="86" width="152.2" height="22" rx="2" fill="#4A6B8A"/>
+              <text x="335" y="102" font-family="JetBrains Mono, monospace" font-size="12" fill="#1A1C20">69.2% (18)</text>
+              <!-- Spot errors 61.5% -->
+              <text x="166" y="136" text-anchor="end" font-size="12.5" fill="#1A1C20">Can spot inaccuracies</text>
+              <rect x="175" y="120" width="135.3" height="22" rx="2" fill="#4A6B8A"/>
+              <text x="318" y="136" font-family="JetBrains Mono, monospace" font-size="12" fill="#1A1C20">61.5% (16)</text>
+              <!-- Compare >1 source 46.2% -->
+              <text x="166" y="170" text-anchor="end" font-size="12.5" font-weight="700" fill="#8B1E3F">Compare &gt;1 source</text>
+              <rect x="175" y="154" width="101.6" height="22" rx="2" fill="#8B1E3F"/>
+              <text x="284" y="170" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#8B1E3F">46.2% (12)</text>
+
+              <text x="175" y="206" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4A505C">0%</text>
+              <text x="285" y="206" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4A505C">50%</text>
+              <text x="395" y="206" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4A505C">100%</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 14: RESULTS - KNOWLEDGE SCORES (RQ1) -->
+      <section class="slide" data-slide="14" data-sec="III" data-presenter="Sofonias" data-title="Results: Knowledge Scores (RQ1)">
+        <div class="slide-kicker">Section III · Empirical Results (RQ1)</div>
+        <h2 class="slide-title">Mean Score 3.58/5, Yet Only 57.7% Chose the Right Verification Action</h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-4">
+          <div class="math-box">
+            <div class="font-mono-academic text-xs text-[#4A505C]">Sample Summary ($n = 24$)</div>
+            <div class="text-2xl font-bold text-[#1B365D] mt-1">$\bar{S} = 3.58 / 5$</div>
+            <div class="text-xs text-[#4A505C] mt-1">$s = 1.35$ · $\text{median} = 3.5$ · Perfect $5/5$: $37.5\%$ (9)</div>
+          </div>
+          <div class="math-box">
+            <div class="font-mono-academic text-xs text-[#4A505C]">Literacy Tier Distribution ($n = 24$)</div>
+            <div class="text-sm mt-1.5 space-y-0.5">
+              <div><strong>High (4–5):</strong> $50.0\%$ (12)</div>
+              <div><strong>Medium (2–3):</strong> $41.7\%$ (10) · <strong>Low (0–1):</strong> $8.3\%$ (2)</div>
+            </div>
+          </div>
+          <div class="math-box burgundy">
+            <div class="font-mono-academic text-xs text-[#8B1E3F]">Weakest Items (Action-Oriented)</div>
+            <div class="text-2xl font-bold text-[#8B1E3F] mt-1">$57.7\%$ <span class="text-sm font-normal">(15/26 each)</span></div>
+            <div class="text-xs text-[#4A505C] mt-1">Q9 (Verify citation) &amp; Q10 (Confident answer)</div>
+          </div>
+        </div>
+
+        <!-- SVG Bar Chart of % Correct per Item -->
+        <div class="bg-white border border-[#D6D3CB] rounded p-4">
+          <div class="font-bold text-sm text-[#1B365D] mb-2">Figure 2. Percentage Correct per Knowledge Item (Q9–Q13)</div>
+          <svg viewBox="0 0 820 205" class="w-full h-auto" role="img" aria-label="Bar chart of percentage correct on each knowledge item">
+            <line x1="295" y1="8" x2="295" y2="180" stroke="#1A1C20" stroke-width="1"/>
+            <line x1="515" y1="8" x2="515" y2="180" stroke="#E6E3DC" stroke-dasharray="3,3"/>
+            <line x1="735" y1="8" x2="735" y2="180" stroke="#E6E3DC" stroke-dasharray="3,3"/>
+
+            <!-- Q13: 88.0% (22/25) -->
+            <text x="285" y="31" text-anchor="end" font-size="13.5" fill="#1A1C20">Q13. Unacknowledged AI copy (n=25)</text>
+            <rect x="295" y="15" width="387.2" height="22" rx="2" fill="#1B365D"/>
+            <text x="690" y="31" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#1B365D">88.0% (22)</text>
+
+            <!-- Q11: 84.0% (21/25) -->
+            <text x="285" y="65" text-anchor="end" font-size="13.5" fill="#1A1C20">Q11. AI text can invent facts (n=25)</text>
+            <rect x="295" y="49" width="369.6" height="22" rx="2" fill="#1B365D"/>
+            <text x="673" y="65" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#1B365D">84.0% (21)</text>
+
+            <!-- Q12: 72.0% (18/25) -->
+            <text x="285" y="99" text-anchor="end" font-size="13.5" fill="#1A1C20">Q12. Most reliable source (n=25)</text>
+            <rect x="295" y="83" width="316.8" height="22" rx="2" fill="#4A6B8A"/>
+            <text x="620" y="99" font-family="JetBrains Mono, monospace" font-size="13" fill="#1A1C20">72.0% (18)</text>
+
+            <!-- Q9: 57.7% (15/26) -->
+            <text x="285" y="133" text-anchor="end" font-size="13.5" font-weight="700" fill="#8B1E3F">Q9. Verify AI citation first (n=26)</text>
+            <rect x="295" y="117" width="253.9" height="22" rx="2" fill="#8B1E3F"/>
+            <text x="557" y="133" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#8B1E3F">57.7% (15)</text>
+
+            <!-- Q10: 57.7% (15/26) -->
+            <text x="285" y="167" text-anchor="end" font-size="13.5" font-weight="700" fill="#8B1E3F">Q10. Confident doubtful answer (n=26)</text>
+            <rect x="295" y="151" width="253.9" height="22" rx="2" fill="#8B1E3F"/>
+            <text x="557" y="167" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#8B1E3F">57.7% (15)</text>
+
+            <text x="295" y="198" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#4A505C">0%</text>
+            <text x="515" y="198" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#4A505C">50%</text>
+            <text x="735" y="198" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#4A505C">100%</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- SLIDE 15: RESULTS - SAY VS KNOW -->
+      <section class="slide" data-slide="15" data-sec="III" data-presenter="Sofonias" data-title="Results: Say vs. Know" data-merge-note="10-Min Mode: Merge Slide 15 into Slide 14">
+        <div class="ten-min-banner">⏱ 10-Min Mode Note: Merge this say-vs-know highlight into Slide 14.</div>
+        <div class="slide-kicker">Section III · Empirical Results (Say vs. Know)</div>
+        <h2 class="slide-title">Nearly One-Third of Self-Reported Reference Checkers Missed the Citation Item</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <div class="math-box">
+            <div class="math-box-title">Pair 1: Reference Checking ($L_{\text{refs}}$) → Citation Item ($k_9$)</div>
+            <div class="text-sm space-y-1">
+              <div>$$\hat{P}(k_9 = 1 \mid L_{\text{refs}} \ge 4) = \frac{13}{19} = \mathbf{68.4\%}$$</div>
+              <div>$$\hat{P}(k_9 = 1 \mid L_{\text{refs}} < 4) = \frac{2}{7} = \mathbf{28.6\%}$$</div>
+            </div>
+            <p class="text-xs text-[#8B1E3F] font-semibold mt-2">Error rate among self-reported checkers: $6/19 = 31.6\%$.</p>
+          </div>
+
+          <div class="math-box">
+            <div class="math-box-title">Pair 2: Fact Checking ($L_{\text{facts}}$) → Confident Answer ($k_{10}$)</div>
+            <div class="text-sm space-y-1">
+              <div>$$\hat{P}(k_{10} = 1 \mid L_{\text{facts}} \ge 4) = \frac{13}{18} = \mathbf{72.2\%}$$</div>
+              <div>$$\hat{P}(k_{10} = 1 \mid L_{\text{facts}} < 4) = \frac{2}{8} = \mathbf{25.0\%}$$</div>
+            </div>
+            <p class="text-xs text-[#8B1E3F] font-semibold mt-2">Error rate among self-reported fact-checkers: $5/18 = 27.8\%$.</p>
+          </div>
+        </div>
+
+        <!-- Paired SVG Comparison Chart -->
+        <div class="bg-white border border-[#D6D3CB] rounded p-4">
+          <div class="flex flex-wrap justify-between items-center mb-2 text-xs">
+            <span class="font-bold text-sm text-[#1B365D]">Figure 3. Conditional Empirical Accuracy by Self-Reported Practice ($N = 26$)</span>
+            <span class="font-mono-academic">
+              <span class="inline-block w-3 h-3 bg-[#1B365D] align-middle mr-1"></span>Agree ($L \ge 4$)
+              <span class="inline-block w-3 h-3 bg-[#8B1E3F] align-middle ml-3 mr-1"></span>Neutral/Disagree ($L < 4$)
+            </span>
+          </div>
+          <svg viewBox="0 0 820 160" class="w-full h-auto" role="img" aria-label="Paired bar chart comparing agree vs neutral/disagree groups on Q9 and Q10">
+            <line x1="250" y1="8" x2="250" y2="136" stroke="#1A1C20" stroke-width="1"/>
+            <line x1="470" y1="8" x2="470" y2="136" stroke="#E6E3DC" stroke-dasharray="3,3"/>
+            <line x1="690" y1="8" x2="690" y2="136" stroke="#E6E3DC" stroke-dasharray="3,3"/>
+
+            <!-- Pair 1 -->
+            <text x="240" y="34" text-anchor="end" font-size="13.5" font-weight="600" fill="#1A1C20">Q9 Citation: Checkers (n=19)</text>
+            <rect x="250" y="18" width="301.0" height="20" rx="2" fill="#1B365D"/>
+            <text x="559" y="33" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#1B365D">68.4% (13/19)</text>
+
+            <text x="240" y="59" text-anchor="end" font-size="13" fill="#4A505C">Q9 Citation: Others (n=7)</text>
+            <rect x="250" y="43" width="125.8" height="20" rx="2" fill="#8B1E3F"/>
+            <text x="384" y="58" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#8B1E3F">28.6% (2/7)</text>
+
+            <!-- Pair 2 -->
+            <text x="240" y="96" text-anchor="end" font-size="13.5" font-weight="600" fill="#1A1C20">Q10 Facts: Checkers (n=18)</text>
+            <rect x="250" y="80" width="317.7" height="20" rx="2" fill="#1B365D"/>
+            <text x="576" y="95" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#1B365D">72.2% (13/18)</text>
+
+            <text x="240" y="121" text-anchor="end" font-size="13" fill="#4A505C">Q10 Facts: Others (n=8)</text>
+            <rect x="250" y="105" width="110.0" height="20" rx="2" fill="#8B1E3F"/>
+            <text x="368" y="120" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#8B1E3F">25.0% (2/8)</text>
+
+            <text x="250" y="152" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#4A505C">0%</text>
+            <text x="470" y="152" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#4A505C">50%</text>
+            <text x="690" y="152" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#4A505C">100%</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- SLIDE 16: RESULTS - CHALLENGES, RULES & TRAINING -->
+      <section class="slide" data-slide="16" data-sec="III" data-presenter="Sofonias" data-title="Results: Challenges, Rules & Training">
+        <div class="slide-kicker">Section III · Empirical Results (Support Context)</div>
+        <h2 class="slide-title">Only 39.1% Received Training, Yet 91.7% Want It</h2>
+
+        <!-- Compact Likert Q15 Cards -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4 text-center">
+          <div class="bg-[#F9EEF1] border border-[#E5B8C6] rounded p-3">
+            <div class="text-2xl font-bold text-[#8B1E3F]">91.7%</div>
+            <div class="text-xs text-[#1A1C20] font-semibold">Need AI Training</div>
+            <div class="font-mono-academic text-[10px] text-[#4A505C]">22 / 24 agree</div>
+          </div>
+          <div class="bg-white border border-[#D6D3CB] rounded p-3">
+            <div class="text-2xl font-bold text-[#1B365D]">62.5%</div>
+            <div class="text-xs text-[#1A1C20] font-semibold">Aware of AI Rules</div>
+            <div class="font-mono-academic text-[10px] text-[#4A505C]">15 / 24 agree</div>
+          </div>
+          <div class="bg-white border border-[#D6D3CB] rounded p-3">
+            <div class="text-2xl font-bold text-[#1B365D]">58.3%</div>
+            <div class="text-xs text-[#1A1C20] font-semibold">Feel Overdependent</div>
+            <div class="font-mono-academic text-[10px] text-[#4A505C]">14 / 24 agree</div>
+          </div>
+          <div class="bg-[#F9EEF1] border border-[#E5B8C6] rounded p-3">
+            <div class="text-2xl font-bold text-[#8B1E3F]">39.1%</div>
+            <div class="text-xs text-[#1A1C20] font-semibold">Had Prior Training</div>
+            <div class="font-mono-academic text-[10px] text-[#4A505C]">9 / 23 agree</div>
+          </div>
+        </div>
+
+        <!-- SVG Challenges Bar Chart -->
+        <div class="bg-white border border-[#D6D3CB] rounded p-4">
+          <div class="font-bold text-sm text-[#1B365D] mb-2">Figure 4. Reported Challenges When Using AI (Multiple Response, $n = 22$; 4 blank)</div>
+          <svg viewBox="0 0 820 205" class="w-full h-auto" role="img" aria-label="Bar chart of challenges faced when using AI">
+            <line x1="275" y1="6" x2="275" y2="184" stroke="#1A1C20" stroke-width="1"/>
+            <line x1="495" y1="6" x2="495" y2="184" stroke="#E6E3DC" stroke-dasharray="3,3"/>
+            <line x1="715" y1="6" x2="715" y2="184" stroke="#E6E3DC" stroke-dasharray="3,3"/>
+
+            <!-- 72.7% (16) -->
+            <text x="265" y="25" text-anchor="end" font-size="13" font-weight="700" fill="#8B1E3F">Checking answer accuracy</text>
+            <rect x="275" y="11" width="319.9" height="19" rx="2" fill="#8B1E3F"/>
+            <text x="603" y="25" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#8B1E3F">72.7% (16)</text>
+
+            <!-- 54.5% (12) -->
+            <text x="265" y="50" text-anchor="end" font-size="13" fill="#1A1C20">Fear of plagiarism accusations</text>
+            <rect x="275" y="36" width="239.8" height="19" rx="2" fill="#1B365D"/>
+            <text x="523" y="50" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#1B365D">54.5% (12)</text>
+
+            <!-- 45.5% (10) -->
+            <text x="265" y="75" text-anchor="end" font-size="13" fill="#1A1C20">Depending too much on AI</text>
+            <rect x="275" y="61" width="200.2" height="19" rx="2" fill="#1B365D"/>
+            <text x="483" y="75" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#1B365D">45.5% (10)</text>
+
+            <!-- 40.9% (9) -->
+            <text x="265" y="100" text-anchor="end" font-size="13" fill="#1A1C20">Fake or non-existent references</text>
+            <rect x="275" y="86" width="180.0" height="19" rx="2" fill="#4A6B8A"/>
+            <text x="463" y="100" font-family="JetBrains Mono, monospace" font-size="12" fill="#1A1C20">40.9% (9)</text>
+
+            <!-- 40.9% (9) -->
+            <text x="265" y="125" text-anchor="end" font-size="13" fill="#1A1C20">Unclear university rules</text>
+            <rect x="275" y="111" width="180.0" height="19" rx="2" fill="#4A6B8A"/>
+            <text x="463" y="125" font-family="JetBrains Mono, monospace" font-size="12" fill="#1A1C20">40.9% (9)</text>
+
+            <!-- 13.6% (3) -->
+            <text x="265" y="150" text-anchor="end" font-size="13" fill="#4A505C">Poor internet / limited access</text>
+            <rect x="275" y="136" width="59.8" height="19" rx="2" fill="#94A3B8"/>
+            <text x="343" y="150" font-family="JetBrains Mono, monospace" font-size="12" fill="#4A505C">13.6% (3)</text>
+
+            <!-- 13.6% (3) -->
+            <text x="265" y="175" text-anchor="end" font-size="13" fill="#4A505C">Difficulty writing prompts</text>
+            <rect x="275" y="161" width="59.8" height="19" rx="2" fill="#94A3B8"/>
+            <text x="343" y="175" font-family="JetBrains Mono, monospace" font-size="12" fill="#4A505C">13.6% (3)</text>
+
+            <text x="275" y="199" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4A505C">0%</text>
+            <text x="495" y="199" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4A505C">50%</text>
+            <text x="715" y="199" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4A505C">100%</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- SLIDE 17: INTERPRETATION & DISCUSSION -->
+      <section class="slide" data-slide="17" data-sec="IV" data-presenter="Abenezer" data-title="Interpretation & Discussion">
+        <div class="slide-kicker">Section IV · Analytical Interpretation</div>
+        <h2 class="slide-title">Interpretation and Discussion</h2>
+
+        <div class="math-box subtle mb-4 text-sm">
+          <strong>Epistemic Boundary (Remark 4.1):</strong> Descriptive findings only—$\text{Association} \not\Rightarrow \text{Causation}$, and sample proportions describe these $N=26$ respondents without inferring population parameters.
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="math-box burgundy">
+            <div class="math-box-title">Conceptual Awareness vs. Procedural Execution</div>
+            <p class="text-sm md:text-base text-[#1A1C20]">
+              Students clearly recognize that AI can hallucinate ($84.0\%$) and that unacknowledged copying is misconduct ($88.0\%$), yet drop to $57.7\%$ when asked what concrete step to take first. This confirms <strong>Law et al. (2018)</strong>: tool fluency does not guarantee evaluation skill.
+            </p>
+          </div>
+
+          <div class="math-box">
+            <div class="math-box-title">Alignment with Earlier Studies</div>
+            <ul class="list-disc pl-5 space-y-2 text-sm md:text-base text-[#1A1C20]">
+              <li><strong>Marchese &amp; Marchese (2026):</strong> Wide spread in unedited AI submission ($26.9\%$ never vs. $26.9\%$ often/always) mirrors diverging student norms on acceptable use.</li>
+              <li><strong>Hossain et al. (2026):</strong> Low prior training ($39.1\%$) paired with $91.7\%$ demand directly reinforces their call for AI literacy curricula in African LIS departments.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 18: CONCLUSION & RECOMMENDATIONS -->
+      <section class="slide" data-slide="18" data-sec="V" data-presenter="Abiy" data-title="Conclusion & Recommendations">
+        <div class="slide-kicker">Section V · Synthesis &amp; Action</div>
+        <h2 class="slide-title">Conclusion and Recommendations</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+          <div class="math-box">
+            <div class="font-mono-academic text-xs text-[#1B365D] font-semibold">Answer to RQ1 (Knowledge)</div>
+            <p class="text-sm md:text-base mt-1">Moderate-to-good overall score ($\bar{S}=3.58/5$), but clear practical gaps on verifying citations and confident answers ($57.7\%$ each).</p>
+          </div>
+          <div class="math-box burgundy">
+            <div class="font-mono-academic text-xs text-[#8B1E3F] font-semibold">Answer to RQ2 (Practice)</div>
+            <p class="text-sm md:text-base mt-1">Frequent, learning-oriented use ($96.2\%$ weekly/daily), but $26.9\%$ submit unedited text often/always and $58.3\%$ feel overdependent.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-white border border-[#D6D3CB] rounded p-3.5">
+            <div class="font-bold text-[#1B365D] text-sm">1. Teach Practical Verification</div>
+            <p class="text-xs md:text-sm text-[#4A505C] mt-1">Embed hands-on exercises for confirming citations exist and cross-checking claims across multiple peer-reviewed sources.</p>
+          </div>
+          <div class="bg-white border border-[#D6D3CB] rounded p-3.5">
+            <div class="font-bold text-[#1B365D] text-sm">2. Offer Department AI Literacy Training</div>
+            <p class="text-xs md:text-sm text-[#4A505C] mt-1">Launch short workshops or course units to close the gap between $39.1\%$ trained and $91.7\%$ requesting guidance.</p>
+          </div>
+          <div class="bg-white border border-[#D6D3CB] rounded p-3.5">
+            <div class="font-bold text-[#1B365D] text-sm">3. Publish Clear Course-Level Rules</div>
+            <p class="text-xs md:text-sm text-[#4A505C] mt-1">Specify permitted AI uses and disclosure formats per assignment to reduce rule ambiguity ($40.9\%$) and plagiarism anxiety ($54.5\%$).</p>
+          </div>
+          <div class="bg-white border border-[#D6D3CB] rounded p-3.5">
+            <div class="font-bold text-[#1B365D] text-sm">4. Discourage Unedited AI Submission</div>
+            <p class="text-xs md:text-sm text-[#4A505C] mt-1">Require critical editing, source verification, and transparent acknowledgment so AI supports rather than replaces learning.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 19: LIMITATIONS & FUTURE WORK -->
+      <section class="slide" data-slide="19" data-sec="V" data-presenter="Beakal" data-title="Limitations & Future Work">
+        <div class="slide-kicker">Section V · Methodological Reflection</div>
+        <h2 class="slide-title">Limitations and What We Would Do Differently</h2>
+
+        <table class="booktabs">
+          <thead>
+            <tr>
+              <th style="width: 24%;">Limitation</th>
+              <th style="width: 38%;">Impact on Current Study</th>
+              <th style="width: 38%;">Next-Iteration Improvement</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold text-[#8B1E3F]">Small Convenience Sample</td>
+              <td>$N=26$, heavily skewed toward Year 3 ($84.6\%$); non-generalizable to all AAU students.</td>
+              <td>Recruit a larger, stratified sample across all year levels and multiple AAU departments.</td>
+            </tr>
+            <tr>
+              <td class="font-semibold text-[#8B1E3F]">Self-Reported Habits</td>
+              <td>Subject to social desirability bias ($\hat{L}_i > L_i^{\text{true}}$), as flagged during the pilot.</td>
+              <td>Pair surveys with follow-up interviews or direct task-based observation of verification.</td>
+            </tr>
+            <tr>
+              <td class="font-semibold text-[#8B1E3F]">Unvalidated 5-Item Test</td>
+              <td>Researcher-drafted items with no psychometric reliability test; rough indicator only.</td>
+              <td>Adapt a validated AI literacy scale and compute internal consistency (e.g., KR-20 / $\alpha$).</td>
+            </tr>
+            <tr>
+              <td class="font-semibold text-[#8B1E3F]">Single-Department Snapshot</td>
+              <td>One department at one time point; minor item non-response ($n=22$–$25$ on some items).</td>
+              <td>Run pre/post longitudinal waves to measure actual gains after AI literacy training.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SLIDE 20: THANK YOU & QUESTIONS -->
+      <section class="slide" data-slide="20" data-sec="V" data-presenter="Abiy" data-title="Thank You & Questions">
+        <div class="border-t-4 border-[#8B1E3F] bg-white border border-[#D6D3CB] rounded-md p-8 md:p-12 text-center shadow-sm">
+          <div class="font-mono-academic text-xs uppercase tracking-widest text-[#8B1E3F] font-semibold mb-3">
+            Group 5 · School of Information Science · AAU
+          </div>
+          <h2 class="text-3xl md:text-5xl font-bold text-[#1B365D] mb-4">Thank You &amp; Questions</h2>
+          <p class="text-base md:text-xl text-[#1A1C20] max-w-2xl mx-auto mb-6 leading-relaxed">
+            <em>Takeaway:</em> AAU Information Science students use generative AI routinely and know it can err, but need hands-on verification training and clear course-level rules.
+          </p>
+
+          <div class="inline-block bg-[#FAF9F6] border border-[#D6D3CB] rounded px-4 py-2 font-mono-academic text-xs md:text-sm text-[#1B365D] mb-6">
+            https://github.com/abenezergirma004-design/research-project
+          </div>
+
+          <div class="text-sm md:text-base font-semibold text-[#4A505C] mb-6">
+            Abiy Getahun · Abenezer Girma · Beakal Eliyas · Nathnael Esatu · Sofonias Asfaw
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-3">
+            <button onclick="goToSlide(21)" class="font-mono-academic text-xs px-4 py-2 rounded bg-[#1B365D] text-white hover:opacity-90 transition">
+              Open Backup Slides (21–23) →
+            </button>
+            <button onclick="goToSlide(1)" class="font-mono-academic text-xs px-4 py-2 rounded border border-[#1B365D] text-[#1B365D] hover:bg-[#EAF0F6] transition">
+              ↺ Return to Slide 1
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== BACKUP SLIDE 21: ANSWER KEY & HISTOGRAM ==================== -->
+      <section class="slide" data-slide="21" data-sec="B" data-presenter="Backup" data-title="Backup A: Answer Key & Score Distribution">
+        <div class="slide-kicker">Appendix · Backup Slide A</div>
+        <h2 class="slide-title">Knowledge Item Answer Key &amp; Total Score Distribution ($n=24$)</h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+          <div class="lg:col-span-3">
+            <table class="booktabs text-xs md:text-sm">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Correct Answer (1 pt)</th>
+                  <th style="text-align:right;">%</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-mono-academic font-semibold">Q9</td>
+                  <td>Search for the article to confirm it exists</td>
+                  <td class="font-mono-academic text-right text-[#8B1E3F] font-bold">57.7%</td>
+                </tr>
+                <tr>
+                  <td class="font-mono-academic font-semibold">Q10</td>
+                  <td>Check against a textbook or peer-reviewed source</td>
+                  <td class="font-mono-academic text-right text-[#8B1E3F] font-bold">57.7%</td>
+                </tr>
+                <tr>
+                  <td class="font-mono-academic font-semibold">Q11</td>
+                  <td>It can contain invented facts or references</td>
+                  <td class="font-mono-academic text-right">84.0%</td>
+                </tr>
+                <tr>
+                  <td class="font-mono-academic font-semibold">Q12</td>
+                  <td>A peer-reviewed journal article</td>
+                  <td class="font-mono-academic text-right">72.0%</td>
+                </tr>
+                <tr>
+                  <td class="font-mono-academic font-semibold">Q13</td>
+                  <td>Academic misconduct or lack of transparency</td>
+                  <td class="font-mono-academic text-right">88.0%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- SVG Histogram 0 to 5 -->
+          <div class="lg:col-span-2 bg-white border border-[#D6D3CB] rounded p-3.5">
+            <div class="font-bold text-xs text-[#1B365D] mb-2">Score Distribution $S_i \in \{0,\dots,5\}$ ($n=24$)</div>
+            <svg viewBox="0 0 320 200" class="w-full h-auto" role="img" aria-label="Histogram of total knowledge scores from 0 to 5">
+              <line x1="32" y1="168" x2="305" y2="168" stroke="#1A1C20" stroke-width="1.2"/>
+              <!-- Score 0: 0 -->
+              <rect x="44" y="166" width="32" height="2" fill="#CBD5E1"/>
+              <text x="60" y="160" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#4A505C">0</text>
+              <text x="60" y="185" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12">0</text>
+              <!-- Score 1: 2 -->
+              <rect x="88" y="140" width="32" height="28" rx="2" fill="#8B1E3F"/>
+              <text x="104" y="134" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#8B1E3F">2</text>
+              <text x="104" y="185" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12">1</text>
+              <!-- Score 2: 3 -->
+              <rect x="132" y="126" width="32" height="42" rx="2" fill="#4A6B8A"/>
+              <text x="148" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#1A1C20">3</text>
+              <text x="148" y="185" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12">2</text>
+              <!-- Score 3: 7 -->
+              <rect x="176" y="70" width="32" height="98" rx="2" fill="#4A6B8A"/>
+              <text x="192" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#1A1C20">7</text>
+              <text x="192" y="185" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12">3</text>
+              <!-- Score 4: 3 -->
+              <rect x="220" y="126" width="32" height="42" rx="2" fill="#1B365D"/>
+              <text x="236" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#1B365D">3</text>
+              <text x="236" y="185" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12">4</text>
+              <!-- Score 5: 9 -->
+              <rect x="264" y="42" width="32" height="126" rx="2" fill="#1B365D"/>
+              <text x="280" y="36" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#1B365D">9</text>
+              <text x="280" y="185" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12">5</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== BACKUP SLIDE 22: COMPLETE LIKERT TABLES ==================== -->
+      <section class="slide" data-slide="22" data-sec="B" data-presenter="Backup" data-title="Backup B: Complete Likert Tables">
+        <div class="slide-kicker">Appendix · Backup Slide B</div>
+        <h2 class="slide-title">Complete Likert Tables (Q8 Verification &amp; Q15 Responsible Use)</h2>
+
+        <table class="booktabs text-xs md:text-sm mb-4">
+          <thead>
+            <tr>
+              <th>Q8. Self-Reported Verification Practice</th>
+              <th>Disagree (1–2)</th>
+              <th>Neutral (3)</th>
+              <th>Agree (4–5)</th>
+              <th>$n$</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Check AI-generated facts against other sources</td>
+              <td class="font-mono-academic">4 (15.4%)</td>
+              <td class="font-mono-academic">4 (15.4%)</td>
+              <td class="font-mono-academic font-semibold text-[#1B365D]">18 (69.2%)</td>
+              <td class="font-mono-academic">26</td>
+            </tr>
+            <tr>
+              <td>Check whether references given by AI actually exist</td>
+              <td class="font-mono-academic">5 (19.2%)</td>
+              <td class="font-mono-academic">2 (7.7%)</td>
+              <td class="font-mono-academic font-semibold text-[#1B365D]">19 (73.1%)</td>
+              <td class="font-mono-academic">26</td>
+            </tr>
+            <tr>
+              <td>Can tell when an AI answer is inaccurate or made up</td>
+              <td class="font-mono-academic">2 (7.7%)</td>
+              <td class="font-mono-academic">8 (30.8%)</td>
+              <td class="font-mono-academic font-semibold text-[#1B365D]">16 (61.5%)</td>
+              <td class="font-mono-academic">26</td>
+            </tr>
+            <tr>
+              <td>Compare answers from more than one source before using</td>
+              <td class="font-mono-academic">5 (19.2%)</td>
+              <td class="font-mono-academic">9 (34.6%)</td>
+              <td class="font-mono-academic font-semibold text-[#8B1E3F]">12 (46.2%)</td>
+              <td class="font-mono-academic">26</td>
+            </tr>
+            <tr>
+              <td>Know AI tools can give wrong answers with confident tone</td>
+              <td class="font-mono-academic">1 (3.8%)</td>
+              <td class="font-mono-academic">4 (15.4%)</td>
+              <td class="font-mono-academic font-semibold text-[#1B365D]">21 (80.8%)</td>
+              <td class="font-mono-academic">26</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table class="booktabs text-xs md:text-sm">
+          <thead>
+            <tr>
+              <th>Q15. Rules, Training &amp; Dependence</th>
+              <th>Disagree (1–2)</th>
+              <th>Neutral (3)</th>
+              <th>Agree (4–5)</th>
+              <th>$n$</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Aware of AI-use rules at university/department</td>
+              <td class="font-mono-academic">4 (16.7%)</td>
+              <td class="font-mono-academic">5 (20.8%)</td>
+              <td class="font-mono-academic font-semibold text-[#1B365D]">15 (62.5%)</td>
+              <td class="font-mono-academic">24</td>
+            </tr>
+            <tr>
+              <td>Received training or guidance on responsible AI use</td>
+              <td class="font-mono-academic">7 (30.4%)</td>
+              <td class="font-mono-academic">7 (30.4%)</td>
+              <td class="font-mono-academic font-semibold text-[#8B1E3F]">9 (39.1%)</td>
+              <td class="font-mono-academic">23</td>
+            </tr>
+            <tr>
+              <td>Feel I depend too much on AI for assignments</td>
+              <td class="font-mono-academic">3 (12.5%)</td>
+              <td class="font-mono-academic">7 (29.2%)</td>
+              <td class="font-mono-academic font-semibold text-[#1B365D]">14 (58.3%)</td>
+              <td class="font-mono-academic">24</td>
+            </tr>
+            <tr>
+              <td>Think students need training on evaluating AI output</td>
+              <td class="font-mono-academic">1 (4.2%)</td>
+              <td class="font-mono-academic">1 (4.2%)</td>
+              <td class="font-mono-academic font-semibold text-[#8B1E3F]">22 (91.7%)</td>
+              <td class="font-mono-academic">24</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ==================== BACKUP SLIDE 23: REPRODUCIBILITY & AI DECLARATION ==================== -->
+      <section class="slide" data-slide="23" data-sec="B" data-presenter="Backup" data-title="Backup C: Reproducibility & AI Declaration">
+        <div class="slide-kicker">Appendix · Backup Slide C</div>
+        <h2 class="slide-title">Repository Structure, Reproducibility &amp; AI Usage Declaration</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="math-box">
+            <div class="math-box-title">Repository &amp; Reproducible Command</div>
+            <pre class="font-mono-academic text-[11px] bg-[#FAF9F6] border border-[#E6E3DC] rounded p-3 overflow-x-auto leading-relaxed text-[#1A1C20]">research-project/
+├── analysis/   (analyze_responses.py, results_tables.md)
+├── data/       (raw_responses.xlsx, cleaned_responses.csv)
+├── instruments/(questionnaire_final.md, documentation)
+├── pilot-study/(pilot_report.md)
+├── report/     (abstract, intro, method, results, disc.)
+└── presentation/(index.html)</pre>
+            <div class="mt-2.5 font-mono-academic text-[11px] bg-[#1B365D] text-[#FAF9F6] rounded px-3 py-2">
+              $ python analysis/analyze_responses.py data/cleaned_responses.csv
+            </div>
+          </div>
+
+          <div class="math-box burgundy">
+            <div class="math-box-title">Transparent AI Usage Declaration</div>
+            <ul class="list-disc pl-5 space-y-1.5 text-xs md:text-sm text-[#1A1C20] mt-1">
+              <li><strong>Used for:</strong> Drafting initial questionnaire wording, structuring the Python (<code class="font-mono-academic">pandas</code>) analysis script, editing clarity, and slide layout.</li>
+              <li><strong>NOT used for:</strong> Generating survey data (all 26 responses are real AAU students) or inventing academic citations.</li>
+              <li><strong>Verification:</strong> All items were pilot-tested; every number in the report and deck was verified directly against <code class="font-mono-academic">cleaned_responses.csv</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ==================== BEAMER FOOTER BAR ==================== -->
+    <footer class="beamer-footer">
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill" style="width: 5%;"></div>
+      </div>
+      <div class="px-4 md:px-6 py-2 flex items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2 md:gap-3 truncate">
+          <span class="font-semibold text-[#1B365D] hidden sm:inline">Group 5</span>
+          <span class="text-[#D6D3CB] hidden sm:inline">|</span>
+          <span class="text-[#4A505C] hidden md:inline">AAU School of Information Science</span>
+          <span id="presenter-badge" class="font-mono-academic text-[11px] px-2 py-0.5 rounded bg-[#EAF0F6] text-[#1B365D] font-semibold">
+            Presenter: Abiy
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2 font-mono-academic">
+          <button id="btn-prev" class="px-2.5 py-1 rounded border border-[#D6D3CB] bg-white hover:bg-[#EAF0F6] text-[#1A1C20] transition" aria-label="Previous slide">
+            ← Prev
+          </button>
+          <span id="slide-counter" class="min-w-[78px] text-center font-semibold text-[#1B365D]">1 / 20</span>
+          <button id="btn-next" class="px-2.5 py-1 rounded border border-[#D6D3CB] bg-white hover:bg-[#EAF0F6] text-[#1A1C20] transition" aria-label="Next slide">
+            Next →
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== SLIDE OVERVIEW MODAL ==================== -->
+  <div id="overview-modal" role="dialog" aria-modal="true" aria-label="Slide Overview Grid">
+    <div class="bg-[#FAF9F6] border border-[#D6D3CB] rounded-lg w-full max-w-5xl max-h-[88vh] flex flex-col overflow-hidden shadow-xl">
+      <div class="bg-[#1B365D] text-white px-5 py-3 flex justify-between items-center">
+        <div>
+          <h3 class="font-bold text-base">Slide Overview Grid (20 Main + 3 Backup)</h3>
+          <p class="font-mono-academic text-[11px] text-white/75">Click any slide to jump directly · Press Esc or G to close</p>
+        </div>
+        <button id="btn-close-overview" class="font-mono-academic text-xs px-3 py-1 rounded border border-white/30 hover:bg-white/10">Close [Esc]</button>
+      </div>
+      <div id="overview-grid" class="p-4 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const totalSlides = slides.length; // 23 total (20 main + 3 backup)
+      const mainSlideCount = 20;
+      let currentIndex = 0;
+
+      const counterEl = document.getElementById('slide-counter');
+      const presenterEl = document.getElementById('presenter-badge');
+      const progressEl = document.getElementById('progress-fill');
+      const crumbs = Array.from(document.querySelectorAll('.sec-crumb'));
+      const overviewModal = document.getElementById('overview-modal');
+      const overviewGrid = document.getElementById('overview-grid');
+      const tenMinBtn = document.getElementById('btn-ten-min');
+      const tenMinDot = document.getElementById('ten-min-dot');
+
+      // Render KaTeX once loaded
+      function initMath() {
+        if (typeof renderMathInElement === 'function') {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      window.addEventListener('load', initMath);
+
+      function updateUI() {
+        slides.forEach((s, idx) => {
+          s.classList.toggle('active', idx === currentIndex);
+        });
+
+        const activeSlide = slides[currentIndex];
+        const slideNum = currentIndex + 1;
+        const sec = activeSlide.dataset.sec;
+        const presenter = activeSlide.dataset.presenter || 'Group 5';
+
+        // Counter: show X / 20 for main slides, Backup A/B/C for 21-23
+        if (slideNum <= mainSlideCount) {
+          counterEl.textContent = `${slideNum} / ${mainSlideCount}`;
+          progressEl.style.width = `${(slideNum / mainSlideCount) * 100}%`;
+        } else {
+          const backupLabels = { 21: 'Backup A', 22: 'Backup B', 23: 'Backup C' };
+          counterEl.textContent = backupLabels[slideNum] || `${slideNum}`;
+          progressEl.style.width = '100%';
+        }
+
+        presenterEl.textContent = `Presenter: ${presenter}`;
+
+        // Active section breadcrumb
+        crumbs.forEach(c => {
+          c.classList.toggle('active', c.dataset.sec === sec);
+        });
+
+        // Scroll viewport to top on slide change
+        document.getElementById('slide-viewport').scrollTop = 0;
+      }
+
+      window.goToSlide = function (num) {
+        const idx = Math.max(0, Math.min(totalSlides - 1, num - 1));
+        currentIndex = idx;
+        updateUI();
+        closeOverview();
+      };
+
+      function nextSlide() {
+        if (currentIndex < totalSlides - 1) {
+          currentIndex++;
+          updateUI();
+        }
+      }
+
+      function prevSlide() {
+        if (currentIndex > 0) {
+          currentIndex--;
+          updateUI();
+        }
+      }
+
+      // Build Overview Grid
+      function buildOverview() {
+        overviewGrid.innerHTML = '';
+        slides.forEach((s, idx) => {
+          const num = idx + 1;
+          const isBackup = num > mainSlideCount;
+          const mergeNote = s.dataset.mergeNote ? ' · ⏱ Merge in 10m' : '';
+          const card = document.createElement('button');
+          card.className = `overview-card ${idx === currentIndex ? 'current' : ''}`;
+          card.innerHTML = `
+            <div class="flex justify-between items-center font-mono-academic text-[11px] mb-1">
+              <span class="font-bold ${isBackup ? 'text-[#8B1E3F]' : 'text-[#1B365D]'}">${isBackup ? 'Backup ' + String.fromCharCode(64 + num - mainSlideCount) : 'Slide ' + num}</span>
+              <span class="text-[#4A505C]">${s.dataset.presenter}</span>
+            </div>
+            <div class="text-xs font-semibold text-[#1A1C20] leading-snug">${s.dataset.title}</div>
+            ${mergeNote ? `<div class="font-mono-academic text-[10px] text-[#8B1E3F] mt-1">${mergeNote}</div>` : ''}
+          `;
+          card.addEventListener('click', () => window.goToSlide(num));
+          overviewGrid.appendChild(card);
+        });
+      }
+
+      function openOverview() {
+        buildOverview();
+        overviewModal.classList.add('open');
+      }
+
+      function closeOverview() {
+        overviewModal.classList.remove('open');
+      }
+
+      // Toggle 10-Min Mode
+      tenMinBtn.addEventListener('click', () => {
+        const active = document.body.classList.toggle('ten-min-active');
+        tenMinDot.classList.toggle('bg-[#F3D5DE]', active);
+        tenMinDot.classList.toggle('bg-white/40', !active);
+      });
+
+      // Fullscreen toggle
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+
+      // Button listeners
+      document.getElementById('btn-next').addEventListener('click', nextSlide);
+      document.getElementById('btn-prev').addEventListener('click', prevSlide);
+      document.getElementById('btn-overview').addEventListener('click', openOverview);
+      document.getElementById('btn-close-overview').addEventListener('click', closeOverview);
+      document.getElementById('btn-fullscreen').addEventListener('click', toggleFullscreen);
+
+      crumbs.forEach(c => {
+        c.addEventListener('click', () => window.goToSlide(parseInt(c.dataset.jump, 10)));
+      });
+
+      overviewModal.addEventListener('click', (e) => {
+        if (e.target === overviewModal) closeOverview();
+      });
+
+      // Keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeOverview();
+          return;
+        }
+        if (overviewModal.classList.contains('open')) {
+          if (e.key.toLowerCase() === 'g') closeOverview();
+          return;
+        }
+        if (e.key === 'ArrowRight' || e.key === ' ') {
+          e.preventDefault();
+          nextSlide();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          prevSlide();
+        } else if (e.key === 'Home') {
+          window.goToSlide(1);
+        } else if (e.key === 'End') {
+          window.goToSlide(mainSlideCount);
+        } else if (e.key.toLowerCase() === 'g') {
+          openOverview();
+        } else if (e.key.toLowerCase() === 'f') {
+          toggleFullscreen();
+        }
+      });
+
+      // Touch swipe navigation for mobile/tablet
+      let touchStartX = 0;
+      const viewport = document.getElementById('slide-viewport');
+      viewport.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      viewport.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 55) {
+          if (diff < 0) nextSlide();
+          else prevSlide();
+        }
+      }, { passive: true });
+
+      updateUI();
+    })();
+  </script>
+</body>
+</html>
