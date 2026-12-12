@@ -45,6 +45,15 @@ Responses were exported and analysed using descriptive statistics.
 
 No inferential tests were used. The results describe the respondents and are not generalised to all Information Science students at AAU, and no claims of cause and effect are made. The analysis files are stored in the project repository.
 
-## 2.7 Ethical Considerations
+## 2.7 How the Objectives Were Measured
+
+| Objective | Evidence used | How it was summarised |
+|---|---|---|
+| 1. Knowledge of evaluating AI-generated information, verifying references and citing | Five scored knowledge items (Q9-Q13) and five self-reported verification statements (Q8) | Percentage correct for each item, and the mean, distribution and groups of the total score out of five. Self-reported practices were compared with the matching knowledge items. The score groups (low 0-1, medium 2-3, high 4-5) were set by the researchers for description and are not validated benchmarks |
+| 2. How students report using generative AI in assignments | Tools used, frequency, purposes and unedited submission of AI text (Q3-Q7) | Frequencies and percentages |
+
+Because the study is a descriptive survey and does not test a hypothesis, no pass or fail threshold was set. Each objective was treated as achieved when its evidence could be reported from valid responses.
+
+## 2.8 Ethical Considerations
 
 Participation was voluntary, and participants could stop at any time. A consent question and a short explanation of the study appeared at the start of the questionnaire. No names, student IDs or email addresses were collected, and email collection was switched off in Google Forms. The dataset shared in the repository contains no identifying information and no timestamps. Data were handled confidentially and used only for this academic project.
