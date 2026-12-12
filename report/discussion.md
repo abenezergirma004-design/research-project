@@ -2,7 +2,7 @@
 
 ## 4.1 Major Findings
 
-**Knowledge was fairly good, but weakest where action is needed.** Respondents who answered all five knowledge items had a mean score of 3.58 out of 5, and half scored 4 or 5. Most knew that AI-generated text can contain invented facts or references (84.0%) and that copying it without acknowledgment is a problem (88.0%). Fewer chose the right action when faced with a citation from an AI tool or a confident but doubtful answer (57.7% each). This may suggest that students recognise in general that AI can be wrong, but are less sure what to do about it.
+**Knowledge was mixed: stronger on recognising that AI can be wrong, weaker on what to do about it.** Respondents who answered all five knowledge items had a mean score of 3.58 out of 5. Grouped for description (low 0-1, medium 2-3, high 4-5, with the groups set by the researchers and not a validated benchmark), 22 of the 24 scored respondents (91.7%) fell in the medium or high group and 12 (50.0%) in the high group. Most knew that AI-generated text can contain invented facts or references (84.0%) and that copying it without acknowledgment is a problem (88.0%). Fewer chose the right action when faced with a citation from an AI tool or a confident but doubtful answer (57.7% each). This may suggest that students recognise in general that AI can be wrong, but are less sure what to do about it.
 
 **Reported checking and knowledge were related, but not perfectly.** Respondents who said they check whether AI references exist answered the citation item correctly more often than those who did not (68.4% and 28.6%), and the same pattern appeared for checking facts against other sources (72.2% and 25.0%). However, about a third of those who reported checking references still chose a wrong answer. One possible explanation is that self-reports are somewhat generous, which the pilot study also suggested. Another is that some students check without a clear method. The data cannot distinguish between the two. Comparing several sources was the least reported practice (46.2% agreed).
 
@@ -12,7 +12,7 @@
 
 ## 4.2 Relationship to the Research Questions
 
-For RQ1, the results suggest that Information Science students at AAU in this sample have a moderate to good grasp of evaluating AI-generated information, with clear gaps in verifying citations and responding to confident answers. For RQ2, the results show frequent, mostly learning-oriented use of generative AI, with uneven practice in how much AI-generated text is edited before submission.
+For RQ1, the respondents answered most knowledge items correctly (mean score 3.58 out of 5), with clear gaps in verifying citations and responding to confident answers (57.7% correct on each). Because no benchmark was set in advance, these scores describe the respondents and are not judged against a standard. For RQ2, the results show frequent, mostly learning-oriented use of generative AI, with uneven practice in how much AI-generated text is edited before submission.
 
 ## 4.3 Comparison with Earlier Studies
 
