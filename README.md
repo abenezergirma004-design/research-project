@@ -31,7 +31,6 @@ This project examines digital information literacy and responsible generative AI
 
 ## Repository structure
 
-```
 /
 ├── README.md
 ├── proposal/
@@ -65,12 +64,12 @@ This project examines digital information literacy and responsible generative AI
 │   ├── ai_usage_declaration.md
 │   └── Final_Report.pdf
 ├── presentation/
-│   └── presentaiton.ppt
+│   ├── presentation.ppt
+│   └── presentation_slides.html
 ├── meeting-notes/
 │   └── progress-log.md
 └── references/
     └── references.md
-```
 
 ### What each folder contains
 
