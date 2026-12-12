@@ -1,6 +1,6 @@
 # Answer Key and Scoring Rules
 
-This file is for the research group only. It is not shown to respondents and is not part of the questionnaire in `instruments/`.
+
 
 ## Knowledge items (Section 4 of the questionnaire)
 
