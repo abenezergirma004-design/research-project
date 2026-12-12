@@ -12,7 +12,7 @@
 
 ## 4.2 Relationship to the Research Questions
 
-For RQ1, the respondents answered most knowledge items correctly (mean score 3.58 out of 5), with clear gaps in verifying citations and responding to confident answers (57.7% correct on each). Because no benchmark was set in advance, these scores describe the respondents and are not judged against a standard. For RQ2, the results show frequent, mostly learning-oriented use of generative AI, with uneven practice in how much AI-generated text is edited before submission.
+For RQ1 the respondents answered most knowledge items correctly (mean score 3.58 out of 5), with clear gaps in verifying citations and responding to confident answers (57.7% correct on each). Because no benchmark was set in advance, these scores describe the respondents and are not judged against a standard. For RQ2, the results show frequent mostly learning-oriented use of generative AI, with uneven practice in how much AI-generated text is edited before submission.
 
 ## 4.3 Comparison with Earlier Studies
 
@@ -26,8 +26,8 @@ The results point to practical teaching needs rather than to a lack of awareness
 
 Several limitations should be kept in mind when reading the results.
 
-- The sample was small (26 respondents), recruited by convenience sampling, and mostly in the third year (84.6%), so the results describe these respondents and cannot be generalised to all Information Science students at AAU.
+- The sample was small (26 respondents) recruited by convenience sampling and mostly in the third year (84.6%), so the results describe these respondents and cannot be generalised to all Information Science students at AAU.
 - Practice was self-reported. The pilot study noticed a possible tendency toward socially desirable answers, and the figures on verification may therefore be somewhat high.
-- Knowledge was measured with five items written by the research group. They were not adapted from a validated instrument, and no reliability test was run, so the scores are a rough indication and not a precise measure.
+- Knowledge was measured with five items written by the research group. They were not adapted from a validated instrument and no reliability test was run, so the scores are a rough indication and not a precise measure.
 - The study covered one department at one university at one point in time.
 - A questionnaire alone cannot explain why students answered as they did, and some respondents left items blank, which reduced the number of answers on those items.
