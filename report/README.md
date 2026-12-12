@@ -4,7 +4,7 @@ This folder contains the written sections and final submission of Group 5's rese
 
 ## Working Drafts vs. Final Submission
 
-The Markdown (`.md`) files in this folder are the plain-text working sections of the report used for version control and collaboration. **`Final_Report.pdf`** is the formal, LaTeX-typeset submission—it compiles all sections into a single document and adds formal mathematical notation, figures, APA 7th references, and Appendices A and B.
+The Markdown (`.md`) files in this folder are the plain text working sections of the report used for version control and collaboration. **`Final_Report.pdf`** is the formal, LaTeX typeset submission it compiles all sections into a single document and adds formal mathematical notation, figures APA 7th references, and Appendices A and B.
 
 All sample sizes, counts, percentages, and knowledge scores are consistent across the Markdown files, `Final_Report.pdf`, `analysis/results_tables.md`, and `analysis/analyze_responses.py`.
 
