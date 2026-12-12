@@ -1,10 +1,10 @@
 # Results Tables
 
-Valid responses analysed: **N = 26** (27 responses were received; 1 test submission by a research team member was excluded; all 26 remaining respondents gave consent and had used generative AI). Percentages use the number of respondents who answered each item.
+Valid responses analysed: **N = 26** (27 responses were received; 1 test submission by a research team member was excluded; all 26 remaining respondents gave consent and had used generative AI). Percentages use the number of respondents who answered each item. Question numbers (Q1–Q15) follow `analysis/analysis_plan.md` and `data/data_dictionary.md`, where the opening consent item is unnumbered.
 
 ## Respondent background
 
-### Year of study
+### Year of study (n = 26)
 
 | Response | n | % |
 |---|---|---|
@@ -12,7 +12,7 @@ Valid responses analysed: **N = 26** (27 responses were received; 1 test submiss
 | Year 3 | 22 | 84.6% |
 | Year 4 | 3 | 11.5% |
 
-### Gender
+### Gender (n = 26)
 
 | Response | n | % |
 |---|---|---|
@@ -22,20 +22,18 @@ Valid responses analysed: **N = 26** (27 responses were received; 1 test submiss
 
 ## RQ2: How students use generative AI
 
-### AI tools used (multiple response)
+### AI tools used (multiple response, n = 26)
 
 | Response | n | % |
 |---|---|---|
 | ChatGPT | 24 | 92.3% |
 | Claude | 21 | 80.8% |
-| Microsoft Copilot | 7 | 26.9% |
-| Gemini | 0 | 0.0% |
-| DeepSeek | 0 | 0.0% |
 | Other | 11 | 42.3% |
+| Microsoft Copilot | 7 | 26.9% |
 
 *Respondents could select more than one tool, so percentages add to more than 100%.*
 
-### Frequency of AI use for assignments
+### Frequency of AI use for assignments (n = 26)
 
 | Response | n | % |
 |---|---|---|
@@ -44,7 +42,7 @@ Valid responses analysed: **N = 26** (27 responses were received; 1 test submiss
 | A few times a month | 0 | 0.0% |
 | Rarely | 1 | 3.8% |
 
-### Purposes of AI use (multiple response)
+### Purposes of AI use (multiple response, n = 26)
 
 | Response | n | % |
 |---|---|---|
@@ -54,10 +52,10 @@ Valid responses analysed: **N = 26** (27 responses were received; 1 test submiss
 | Finding references or sources | 15 | 57.7% |
 | Writing or paraphrasing text | 13 | 50.0% |
 | Other | 3 | 11.5% |
-| Generating a full answer or draft | 0 | 0.0% |
-| Translation or grammar checking | 0 | 0.0% |
 
-### Submits AI-generated text with little or no editing
+*Respondents could select more than one purpose, so percentages add to more than 100%.*
+
+### Submits AI-generated text with little or no editing (n = 26)
 
 | Response | n | % |
 |---|---|---|
@@ -68,9 +66,9 @@ Valid responses analysed: **N = 26** (27 responses were received; 1 test submiss
 
 ## RQ1: Evaluating AI-generated information
 
-### Self-reported practice (Likert)
+### Self-reported practice (Likert, n = 26)
 
-| Statement | Disagree (1-2) | Neutral (3) | Agree (4-5) | n |
+| Statement | Disagree (1–2) | Neutral (3) | Agree (4–5) | n |
 |---|---|---|---|---|
 | I check AI-generated facts against other sources | 4 (15.4%) | 4 (15.4%) | 18 (69.2%) | 26 |
 | I check whether references given by AI actually exist | 5 (19.2%) | 2 (7.7%) | 19 (73.1%) | 26 |
@@ -80,7 +78,7 @@ Valid responses analysed: **N = 26** (27 responses were received; 1 test submiss
 
 ### Knowledge items (percentage correct)
 
-| Item | Correct answer | Correct n | % correct | Answered |
+| Item | Correct answer | Correct n | % correct | Answered (n) |
 |---|---|---|---|---|
 | Q9 Verify an AI citation | Search for the article to confirm it exists | 15 | 57.7% | 26 |
 | Q10 Confident but doubtful answer | Check against a textbook or peer-reviewed source | 15 | 57.7% | 26 |
@@ -88,21 +86,41 @@ Valid responses analysed: **N = 26** (27 responses were received; 1 test submiss
 | Q12 Most reliable source | A peer-reviewed journal article | 18 | 72.0% | 25 |
 | Q13 Unacknowledged AI paragraph | Academic misconduct or lack of transparency | 22 | 88.0% | 25 |
 
-### Literacy level (Q9-Q13, scored 0-5)
+### Distribution of total knowledge scores (Q9–Q13, n = 24)
 
 Based on respondents who answered all five items (n = 24); 2 respondents left an item blank and are not scored.
 
+| Score (out of 5) | n | % |
+|---|---|---|
+| 0 | 0 | 0.0% |
+| 1 | 2 | 8.3% |
+| 2 | 3 | 12.5% |
+| 3 | 7 | 29.2% |
+| 4 | 3 | 12.5% |
+| 5 | 9 | 37.5% |
+
+Mean score: 3.58 / 5 (SD = 1.35); median = 3.5.
+
+### Literacy level (Q9–Q13, n = 24)
+
 | Level | Score | n | % |
 |---|---|---|---|
-| Low | 0-1 | 2 | 8.3% |
-| Medium | 2-3 | 10 | 41.7% |
-| High | 4-5 | 12 | 50.0% |
+| Low | 0–1 | 2 | 8.3% |
+| Medium | 2–3 | 10 | 41.7% |
+| High | 4–5 | 12 | 50.0% |
 
-Mean score: 3.58 / 5 (SD 1.35); median 3.5.
+### Reported verification practice vs. matching knowledge item (n = 26)
 
-## Objective 3: Challenges and responsible use
+| Reported practice | Group | Respondents | Correct on matching item |
+|---|---|---|---|
+| Checks whether AI references exist (matching item: Q9 verifying a citation) | Agree | 19 | 13 (68.4%) |
+| | Neutral or disagree | 7 | 2 (28.6%) |
+| Checks AI facts against other sources (matching item: Q10 confident but doubtful answer) | Agree | 18 | 13 (72.2%) |
+| | Neutral or disagree | 8 | 2 (25.0%) |
 
-### Challenges faced (multiple response)
+## Challenges, rules and training
+
+### Challenges faced (multiple response, n = 22)
 
 | Response | n | % |
 |---|---|---|
@@ -116,11 +134,12 @@ Mean score: 3.58 / 5 (SD 1.35); median 3.5.
 
 *Percentages use the 22 respondents who selected at least one challenge; 4 left the item blank.*
 
-### Responsible use (Likert)
+### Awareness of rules, training, dependence and need for training (Likert)
 
-| Statement | Disagree (1-2) | Neutral (3) | Agree (4-5) | n |
+| Statement | Disagree (1–2) | Neutral (3) | Agree (4–5) | n |
 |---|---|---|---|---|
 | I am aware of the AI-use rules at my university or department | 4 (16.7%) | 5 (20.8%) | 15 (62.5%) | 24 |
 | I have received training or guidance on responsible AI use | 7 (30.4%) | 7 (30.4%) | 9 (39.1%) | 23 |
 | I feel I depend too much on AI for assignments | 3 (12.5%) | 7 (29.2%) | 14 (58.3%) | 24 |
 | I think students need training on how to evaluate AI output | 1 (4.2%) | 1 (4.2%) | 22 (91.7%) | 24 |
+```[cite: 1]
