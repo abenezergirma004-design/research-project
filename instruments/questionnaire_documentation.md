@@ -1,7 +1,7 @@
 # Questionnaire Documentation
 
 ## Purpose
-To collect data on how Information Science students at Addis Ababa University use generative AI tools and how well they evaluate AI-generated academic information, in order to answer the two research questions of the study.
+To collect data on how Information Science students at Addis Ababa University use generative AI tools and how well they evaluate AI-generated academic information, we prepared those questions.
 
 ## Structure
 The questionnaire was built in Google Forms. It opens with a consent question and has 15 questions in five sections.
