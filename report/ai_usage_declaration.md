@@ -20,6 +20,4 @@ In line with academic integrity and the theme of this study, Group 5 declares ho
 - **Instrument review:** Every AI-assisted questionnaire item was reviewed by the group and pilot-tested with two classmates before distribution.
 - **Fact and number checking:** All frequencies, percentages, and knowledge scores in the report and slides were independently verified against `data/cleaned_responses.csv` using `analysis/analyze_responses.py`.
 - **Full responsibility:** Group 5 takes full responsibility for the accuracy, originality, and integrity of the final report, code, and presentation.
-```[cite: 1]
 
-Keeping it this specific also gives you a ready-made, honest answer if the instructor asks Q&A #3 (*"How was the questionnaire made, and did you use AI?"*) during your presentation.
