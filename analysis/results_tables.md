@@ -98,7 +98,7 @@ Based on respondents who answered all five items (n = 24); 2 respondents left an
 | Medium | 2-3 | 10 | 41.7% |
 | High | 4-5 | 12 | 50.0% |
 
-Mean score: 3.58 / 5 (SD 1.35); median 4.
+Mean score: 3.58 / 5 (SD 1.35); median 3.5.
 
 ## Objective 3: Challenges and responsible use
 
