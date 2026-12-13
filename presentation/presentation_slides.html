@@ -1,297 +1,785 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Digital Information Literacy and Responsible Generative AI Use Among Information Science Students at Addis Ababa University</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Information Literacy and Responsible Generative AI Use — AAU</title>
+  <style>
+    :root {
+      --aau-blue: #1d6fa5;
+      --aau-red: #e03c5a;
+      --bg-stage: #1e242b;
+      --slide-bg: #ffffff;
+      --text-main: #1a202c;
+      --text-muted: #4a5568;
+      --border-light: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-stage);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      gap: 1rem;
+    }
+
+    .stage {
+      width: 100%;
+      max-width: 1024px;
+      aspect-ratio: 16 / 9;
+      position: relative;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      background: var(--slide-bg);
+      border-radius: 8px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    .slide-body {
+      padding: 2.5rem 3rem 1.25rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow-y: auto;
+    }
+
+    .section-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--aau-blue);
+      margin-bottom: 0.45rem;
+    }
+
+    h1 {
+      font-size: clamp(1.4rem, 2.5vw, 2.05rem);
+      color: var(--aau-blue);
+      margin-bottom: 0.75rem;
+      line-height: 1.25;
+    }
+
+    h2 {
+      font-size: clamp(1.2rem, 2vw, 1.65rem);
+      color: var(--aau-blue);
+      margin-bottom: 1rem;
+      line-height: 1.25;
+    }
+
+    p {
+      color: var(--text-muted);
+      margin-bottom: 0.65rem;
+      font-size: clamp(0.9rem, 1.25vw, 1.05rem);
+    }
+
+    ul {
+      padding-left: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    li {
+      font-size: clamp(0.9rem, 1.3vw, 1.05rem);
+      line-height: 1.45;
+    }
+
+    .title-slide {
+      align-items: center;
+      text-align: center;
+    }
+
+    .title-slide .institution {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--aau-red);
+      margin-bottom: 0.5rem;
+    }
+
+    .title-slide .department {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .stat-card {
+      border: 1px solid var(--border-light);
+      border-top: 4px solid var(--aau-blue);
+      border-radius: 6px;
+      padding: 0.85rem;
+      background: #fafbfd;
+    }
+
+    .stat-value {
+      font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+      font-weight: 800;
+      color: var(--aau-blue);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .slide-footer {
+      display: flex;
+      height: 34px;
+      font-size: 0.75rem;
+      color: #ffffff;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .footer-red {
+      background-color: var(--aau-red);
+      width: 34%;
+      display: flex;
+      align-items: center;
+      padding-left: 1rem;
+    }
+
+    .footer-blue {
+      background-color: var(--aau-blue);
+      width: 66%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.25rem;
+    }
+
+    .controls {
+      width: 100%;
+      max-width: 1024px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      color: #e2e8f0;
+      font-size: 0.9rem;
+    }
+
+    .nav-btn {
+      background: #2d3748;
+      color: #ffffff;
+      border: 1px solid #4a5568;
+      border-radius: 6px;
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: var(--aau-blue);
+      border-color: var(--aau-blue);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .slide-counter {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: #a0aec0;
+    }
+
+    @media (max-width: 640px) {
+      .stage {
+        aspect-ratio: auto;
+        min-height: 420px;
+      }
+      .slide-body {
+        padding: 1.5rem 1.25rem 1rem;
+      }
+      .footer-blue span:last-child {
+        display: none;
+      }
+      .hint {
+        display: none;
+      }
+    }
+  </style>
 </head>
 <body>
+  <main class="stage" id="deck">
+    <!-- Slide 1 -->
+    <section class="slide active">
+      <div class="slide-body title-slide">
+        <div class="institution">Addis Ababa University</div>
+        <h1>Digital Information Literacy and Responsible Generative AI Use Among Information Science Students at Addis Ababa University</h1>
+        <div class="department">School of Information Science</div>
+      </div>
+      <footer class="slide-footer">
+        <div class="footer-red">Slide 1</div>
+        <div class="footer-blue"><span>aau.edu.et</span><span>SEEK WISDOM ELEVATE YOUR INTELLECT AND SERVE HUMANITY</span></div>
+      </footer>
+    </section>
 
-  <section>
-    <p>Addis Ababa University</p>
-    <h1>Digital Information Literacy and Responsible Generative AI Use Among Information Science Students at Addis Ababa University</h1>
-    <p>School of Information Science</p>
-  </section>
+    <!-- Slide 2 -->
+    <section class="slide">
+      <div class="slide-body">
+        <div class="section-tag">Section I · Overview</div>
+        <h2>Presentation Outline</h2>
+        <ul>
+          <li><strong>Part I – Background:</strong> the fluency–accuracy gap, key concepts, research problem and scope.</li>
+          <li><strong>Part II – Methodology:</strong> design, sampling, questionnaire, pilot test, ethics and analysis.</li>
+          <li><strong>Part III – Results:</strong> AI use, reported verification, knowledge scores and training context.</li>
+          <li><strong>Part IV – Discussion:</strong> interpretation of the findings and comparison with earlier studies.</li>
+          <li><strong>Part V – Conclusion:</strong> answers to the research questions, recommendations and limitations.</li>
+          <li><strong>Appendix:</strong> knowledge answer key, complete Likert tables and AI-use declaration.</li>
+        </ul>
+      </div>
+      <footer class="slide-footer">
+        <div class="footer-red">Slide 2</div>
+        <div class="footer-blue"><span>aau.edu.et</span><span>SEEK WISDOM ELEVATE YOUR INTELLECT AND SERVE HUMANITY</span></div>
+      </footer>
+    </section>
 
-  <section>
-    <p>SECTION I · OVERVIEW</p>
-    <h2>Presentation Outline</h2>
-    <ul>
-      <li>Part I – Background: the fluency–accuracy gap, key concepts, research problem and scope.</li>
-      <li>Part II – Methodology: design, sampling, questionnaire, pilot test, ethics and analysis.</li>
-      <li>Part III – Results: AI use, reported verification, knowledge scores and training context.</li>
-      <li>Part IV – Discussion: interpretation of the findings and comparison with earlier studies.</li>
-      <li>Part V – Conclusion: answers to the research questions, recommendations and limitations.</li>
-      <li>Appendix: knowledge answer key, complete Likert tables and AI-use declaration.</li>
-    </ul>
-  </section>
+    <!-- Slide 3 -->
+    <section class="slide">
+      <div class="slide-body">
+        <div class="section-tag">Section I · Background</div>
+        <h2>Why This Topic: The Fluency–Accuracy Gap</h2>
+        <ul>
+          <li>Generative AI tools have become common companions in students’ academic work.</li>
+          <li>AI-generated answers can sound confident and well written while containing inaccurate information.</li>
+          <li>Fluent language does not guarantee factual accuracy or reliable references.</li>
+          <li>Students therefore need to evaluate AI-generated information before using it in academic work.</li>
+        </ul>
+      </div>
+      <footer class="slide-footer">
+        <div class="footer-red">Slide 3</div>
+        <div class="footer-blue"><span>aau.edu.et</span><span>SEEK WISDOM ELEVATE YOUR INTELLECT AND SERVE HUMANITY</span></div>
+      </footer>
+    </section>
 
-  <section>
-    <p>SECTION I · BACKGROUND</p>
-    <h2>Why This Topic: The Fluency–Accuracy Gap</h2>
-    <ul>
-      <li>Generative AI tools have become common companions in students’ academic work.</li>
-      <li>AI-generated answers can sound confident and well written while containing inaccurate information.</li>
-      <li>Fluent language does not guarantee factual accuracy or reliable references.</li>
-      <li>Students therefore need to evaluate AI-generated information before using it in academic work.</li>
-    </ul>
-  </section>
+    <!-- Slide 4 -->
+    <section class="slide">
+      <div class="slide-body">
+        <div class="section-tag">Section I · Literature and Frameworks</div>
+        <h2>Key Concepts and Earlier Research</h2>
+        <ul>
+          <li><strong>Information literacy (ACRL, 2015):</strong> discovering, evaluating and ethically using information to create new knowledge.</li>
+          <li><strong>Digital literacy (Law et al., 2018):</strong> accessing, evaluating and creating information in digital environments.</li>
+          <li><strong>Marchese and Marchese (2026):</strong> in a study of 250 undergraduates, reported disagreement about acceptable AI use; how AI is used matters.</li>
+          <li><strong>Hossain et al. (2026):</strong> recommended AI literacy training across five African countries in library and information science; Ethiopia was not included.</li>
+        </ul>
+      </div>
+      <footer class="slide-footer">
+        <div class="footer-red">Slide 4</div>
+        <div class="footer-blue"><span>aau.edu.et</span><span>SEEK WISDOM ELEVATE YOUR INTELLECT AND SERVE HUMANITY</span></div>
+      </footer>
+    </section>
 
-  <section>
-    <p>SECTION I · LITERATURE AND FRAMEWORKS</p>
-    <h2>Key Concepts and Earlier Research</h2>
-    <ul>
-      <li>Information literacy (ACRL, 2015): discovering, evaluating and ethically using information to create new knowledge.</li>
-      <li>Digital literacy (Law et al., 2018): accessing, evaluating and creating information in digital environments.</li>
-      <li>Marchese and Marchese (2026), in a study of 250 undergraduates, reported disagreement about acceptable AI use; how AI is used matters.</li>
-      <li>Hossain et al. (2026) recommended AI literacy training across five African countries in library and information science; Ethiopia was not included.</li>
-    </ul>
-  </section>
+    <!-- Slide 5 -->
+    <section class="slide">
+      <div class="slide-body">
+        <div class="section-tag">Section I · Problem Formulation</div>
+        <h2>Problem Statement: Knowing vs. Applying</h2>
+        <ul>
+          <li>Observing students use AI does not show whether they know how to evaluate its output.</li>
+          <li>Students may understand that AI can make mistakes but may not consistently verify facts and references.</li>
+          <li>The study measures two things separately: tested evaluation knowledge and self-reported AI-use practices.</li>
+          <li>The study provides an initial descriptive picture of the participating Information Science students at AAU.</li>
+        </ul>
+      </div>
+      <footer class="slide-footer">
+        <div class="footer-red">Slide 5</div>
+        <div class="footer-blue"><span>aau.edu.et</span><span>SEEK WISDOM ELEVATE YOUR INTELLECT AND SERVE HUMANITY</span></div>
+      </footer>
+    </section>
 
-  <section>
-    <p>SECTION I · PROBLEM FORMULATION</p>
-    <h2>Problem Statement: Knowing vs. Applying</h2>
-    <ul>
-      <li>Observing students use AI does not show whether they know how to evaluate its output.</li>
-      <li>Students may understand that AI can make mistakes but may not consistently verify facts and references.</li>
-      <li>The study measures two things separately: tested evaluation knowledge and self-reported AI-use practices.</li>
-      <li>The study provides an initial descriptive picture of the participating Information Science students at AAU.</li>
-    </ul>
-  </section>
+    <!-- Slide 6 -->
+    <section class="slide">
+      <div class="slide-body">
+        <div class="section-tag">Section I · Research Scope</div>
+        <h2>Research Questions and Objectives</h2>
+        <ul>
+          <li><strong>General objective:</strong> assess digital information literacy and responsible generative AI use among Information Science students at AAU.</li>
+          <li><strong>Research Question 1:</strong> What is the level of digital information literacy related to evaluating AI-generated academic information?</li>
+          <li><strong>Specific Objective 1:</strong> assess students’ ability to evaluate AI-generated academic information.</li>
+          <li><strong>Research Question 2:</strong> How do Information Science students report using generative AI tools when completing academic assignments?</li>
+          <li><strong>Specific Objective 2:</strong> examine how students use generative AI tools when completing academic assignments.</li>
+        </ul>
+      </div>
+      <footer class="slide-footer">
+        <div class="footer-red">Slide 6</div>
+        <div class="footer-blue"><span>aau.edu.et</span><span>SEEK WISDOM ELEVATE YOUR INTELLECT AND SERVE HUMANITY</span></div>
+      </footer>
+    </section>
 
-  <section>
-    <p>SECTION I · RESEARCH SCOPE</p>
-    <h2>Research Questions and Objectives</h2>
-    <ul>
-      <li>General objective: assess digital information literacy and responsible generative AI use among Information Science students at AAU.</li>
-      <li>Research Question 1: What is the level of digital information literacy related to evaluating AI-generated academic information?</li>
-      <li>Specific Objective 1: assess students’ ability to evaluate AI-generated academic information.</li>
-      <li>Research Question 2: How do Information Science students report using generative AI tools when completing academic assignments?</li>
-      <li>Specific Objective 2: examine how students use generative AI tools when completing academic assignments.</li>
-    </ul>
-  </section>
+    <!-- Slide 7 -->
+    <section class="slide">
+      <div class="slide-body">
+        <div class="section-tag">Section II · Methodology</div>
+        <h2>Research Design and Sampling Strategy</h2>
+        <ul>
+          <li><strong>Approach:</strong> quantitative research using a descriptive, cross-sectional survey.</li>
+          <li><strong>Setting and population:</strong> undergraduate Information Science students at Addis Ababa University.</li>
+          <li><strong>Time frame:</strong> data were collected once, between 8 and 11 December 2026.</li>
+          <li><strong>Sampling:</strong> non-probability convenience sampling through class sections and additional AAU student groups.</li>
+          <li><strong>Analytical boundary:</strong> results describe the respondents only; they are not statistically generalizable to all AAU students.</li>
+        </ul>
+      </div>
+      <footer class="slide-footer">
+        <div class="footer-red">Slide 7</div>
+        <div class="footer-blue"><span>aau.edu.et</span><span>SEEK WISDOM ELEVATE YOUR INTELLECT AND SERVE HUMANITY</span></div>
+      </footer>
+    </section>
 
-  <section>
-    <p>SECTION II · METHODOLOGY</p>
-    <h2>Research Design and Sampling Strategy</h2>
-    <ul>
-      <li>Approach: quantitative research using a descriptive, cross-sectional survey.</li>
-      <li>Setting and population: undergraduate Information Science students at Addis Ababa University.</li>
-      <li>Time frame: data were collected once, between 8 and 11 December 2026.</li>
-      <li>Sampling: non-probability convenience sampling through class sections and additional AAU student groups.</li>
-      <li>Analytical boundary: results describe the respondents only; they are not statistically generalizable to all AAU students.</li>
-    </ul>
-  </section>
+    <!-- Slide 8 -->
+    <section class="slide">
+      <div class="slide-body">
+        <div class="section-tag">Section II · Methodology</div>
+        <h2>Questionnaire: Consent and 15 Items in 5 Sections</h2>
+        <p>The anonymous Google Forms questionnaire took approximately five minutes and began with a consent question.</p>
+        <ul>
+          <li><strong>Section 1 (Q1–Q2):</strong> demographic information, including year of study and gender.</li>
+          <li><strong>Section 2 (Q3–Q7):</strong> AI tools used, frequency of use and editing of AI-generated text.</li>
+          <li><strong>Section 3 (Q8):</strong> five self-reported evaluation habits measured on a Likert scale.</li>
+          <li><strong>Section 4 (Q9–Q13):</strong> five knowledge questions, each scored one point (total score: 0–5).</li>
+          <li><strong>Section 5 (Q14–Q15):</strong> challenges, awareness of rules and training needs.</li>
+        </ul>
+      </div>
+      <footer class="slide-footer">
+        <div class="footer-red">Slide 8</div>
+        <div class="footer-blue"><span>aau.edu.et</span><span>SEEK WISDOM ELEVATE YOUR INTELLECT AND SERVE HUMANITY</span></div>
+      </footer>
+    </section>
 
-  <section>
-    <p>SECTION II · METHODOLOGY</p>
-    <h2>Questionnaire: Consent and 15 Items in 5 Sections</h2>
-    <p>The anonymous Google Forms questionnaire took approximately five minutes and began with a consent question.</p>
-    <ul>
-      <li>Section 1 (Q1–Q2): demographic information, including year of study and gender.</li>
-      <li>Section 2 (Q3–Q7): AI tools used, frequency of use and editing of AI-generated text.</li>
-      <li>Section 3 (Q8): five self-reported evaluation habits measured on a Likert scale.</li>
-      <li>Section 4 (Q9–Q13): five knowledge questions, each scored one point (total score: 0–5).</li>
-      <li>Section 5 (Q14–Q15): challenges, awareness of rules and training needs.</li>
-    </ul>
-  </section>
+    <!-- Slide 9 -->
+    <section class="slide">
+      <div class="slide-body">
+        <div class="section-tag">Section II · Validation and Governance</div>
+        <h2>Pilot Study and Ethical Safeguards</h2>
+        <ul>
+          <li><strong>Pilot test:</strong> two classmates completed the questionnaire independently through Google Forms.</li>
+          <li>The pilot suggested possible social desirability bias in answers about checking AI output.</li>
+          <li>No changes were made because the wording and questionnaire setup were understood clearly.</li>
+          <li>Participation was voluntary; respondents could exit at any time.</li>
+          <li>Email collection was disabled to protect anonymity. Timestamps were removed before the data were archived.</li>
+        </ul>
+      </div>
+      <footer class="slide-footer">
+        <div class="footer-red">Slide 9</div>
+        <div class="footer-blue"><span>aau.edu.et</span><span>SEEK WISDOM ELEVATE YOUR INTELLECT AND SERVE HUMANITY</span></div>
+      </footer>
+    </section>
 
-  <section>
-    <p>SECTION II · VALIDATION AND GOVERNANCE</p>
-    <h2>Pilot Study and Ethical Safeguards</h2>
-    <ul>
-      <li>Pilot test: two classmates completed the questionnaire independently through Google Forms.</li>
-      <li>The pilot suggested possible social desirability bias in answers about checking AI output.</li>
-      <li>No changes were made because the wording and questionnaire setup were understood clearly.</li>
-      <li>Participation was voluntary; respondents could exit at any time.</li>
-      <li>Email collection was disabled to protect anonymity. Timestamps were removed before the data were archived.</li>
-    </ul>
-  </section>
+    <!-- Slide 10 -->
+    <section class="slide">
+      <div class="slide-body">
+        <div class="section-tag">Section II · Fieldwork</div>
+        <h2>Data Collection: 26 Valid Responses</h2>
+        <ul>
+          <li>The questionnaire was distributed on 8 December 2026 and closed on 11 December 2026.</li>
+          <li>There were 26 valid responses after excluding one test response.</li>
+          <li>No respondent declined consent.</li>
+          <li>All 26 respondents reported using generative AI tools.</li>
+        </ul>
+      </div>
+      <footer class="slide-footer">
+        <div class="footer-red">Slide 10</div>
+        <div class="footer-blue"><span>aau.edu.et</span><span>SEEK WISDOM ELEVATE YOUR INTELLECT AND SERVE HUMANITY</span></div>
+      </footer>
+    </section>
 
-  <section>
-    <p>SECTION II · FIELDWORK</p>
-    <h2>Data Collection: 26 Valid Responses</h2>
-    <ul>
-      <li>The questionnaire was distributed on 8 December 2026 and closed on 11 December 2026.</li>
-      <li>There were 26 valid responses after excluding one test response.</li>
-      <li>No respondent declined consent.</li>
-      <li>All 26 respondents reported using generative AI tools.</li>
-    </ul>
-  </section>
+    <!-- Slide 11 -->
+    <section class="slide">
+      <div class="slide-body">
+        <div class="section-tag">Section II · Data Analysis</div>
+        <h2>Descriptive Data Analysis Methods</h2>
+        <ul>
+          <li><strong>Item proportions:</strong> missing responses were excluded from the denominator for that item.</li>
+          <li><strong>Knowledge score:</strong> five scored items were combined into a total score from 0 to 5 (n = 24).</li>
+          <li><strong>Knowledge categories:</strong> Low = 0–1; Medium = 2–3; High = 4–5.</li>
+          <li>Likert responses were grouped as Disagree (1–2), Neutral (3) and Agree (4–5).</li>
+          <li>Say-versus-know analysis compared reported checking habits with answers to related knowledge questions.</li>
+          <li>Analysis used Google Sheets and a Python pandas script.</li>
+        </ul>
+      </div>
+      <footer class="slide-footer">
+        <div class="footer-red">Slide 11</div>
+        <div class="footer-blue"><span>aau.edu.et</span><span>SEEK WISDOM ELEVATE YOUR INTELLECT AND SERVE HUMANITY</span></div>
+      </footer>
+    </section>
 
-  <section>
-    <p>SECTION II · DATA ANALYSIS</p>
-    <h2>Descriptive Data Analysis Methods</h2>
-    <ul>
-      <li>Item proportions: missing responses were excluded from the denominator for that item.</li>
-      <li>Knowledge score: five scored items were combined into a total score from 0 to 5 (n = 24).</li>
-      <li>Knowledge categories: Low = 0–1; Medium = 2–3; High = 4–5.</li>
-      <li>Likert responses were grouped as Disagree (1–2), Neutral (3) and Agree (4–5).</li>
-      <li>Say-versus-know analysis compared reported checking habits with answers to related knowledge questions.</li>
-      <li>Analysis used Google Sheets and a Python pandas script.</li>
-    </ul>
-  </section>
+    <!-- Slide 12 -->
+    <section class="slide">
+      <div class="slide-body">
+        <div class="section-tag">Section III · Empirical Results</div>
+        <h2>AI Use Was Frequent Among Respondents</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value">84.6%</div>
+            <div class="stat-label">Year 3 students (22/26)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">73.1%</div>
+            <div class="stat-label">Male respondents (19/26)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">96.2%</div>
+            <div class="stat-label">Daily or weekly AI use (25/26)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">92.3%</div>
+            <div class="stat-label">Used ChatGPT (24/26)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">80.8%</div>
+            <div class="stat-label">Used Claude (21/26)</div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <div class="footer-red">Slide 12</div>
+        <div class="footer-blue"><span>aau.edu.et</span><span>SEEK WISDOM ELEVATE YOUR INTELLECT AND SERVE HUMANITY</span></div>
+      </footer>
+    </section>
 
-  <section>
-    <p>SECTION III · EMPIRICAL RESULTS</p>
-    <h2>AI Use Was Frequent Among Respondents</h2>
-    <ul>
-      <li>Year 3 students: 84.6% (22/26)</li>
-      <li>Male respondents: 73.1% (19/26)</li>
-      <li>Daily or weekly AI use: 96.2% (25/26)</li>
-      <li>Used ChatGPT: 92.3% (24/26)</li>
-      <li>Used Claude: 80.8% (21/26)</li>
-    </ul>
-  </section>
+    <!-- Slide 13 -->
+    <section class="slide">
+      <div class="slide-body">
+        <div class="section-tag">Section III · Empirical Results</div>
+        <h2>Self-Reported Verification Practices</h2>
+        <ul>
+          <li>Know that AI can give confident but incorrect answers: 80.8% (21 respondents).</li>
+          <li>Check whether AI references actually exist: 73.1% (19 respondents).</li>
+          <li>Check AI-generated facts against other sources: 69.2% (18 respondents).</li>
+          <li>Can identify when an AI answer is inaccurate: 61.5% (16 respondents).</li>
+          <li>Compare more than one source before using information: 46.2% (12 respondents).</li>
+          <li>26.9% reported submitting AI-generated text without editing; 46.2% reported comparing sources.</li>
+        </ul>
+      </div>
+      <footer class="slide-footer">
+        <div class="footer-red">Slide 13</div>
+        <div class="footer-blue"><span>aau.edu.et</span><span>SEEK WISDOM ELEVATE YOUR INTELLECT AND SERVE HUMANITY</span></div>
+      </footer>
+    </section>
 
-  <section>
-    <p>SECTION III · EMPIRICAL RESULTS</p>
-    <h2>Self-Reported Verification Practices</h2>
-    <ul>
-      <li>Know that AI can give confident but incorrect answers: 80.8% (21 respondents).</li>
-      <li>Check whether AI references actually exist: 73.1% (19 respondents).</li>
-      <li>Check AI-generated facts against other sources: 69.2% (18 respondents).</li>
-      <li>Can identify when an AI answer is inaccurate: 61.5% (16 respondents).</li>
-      <li>Compare more than one source before using information: 46.2% (12 respondents).</li>
-      <li>26.9% reported submitting AI-generated text without editing; 46.2% reported comparing sources.</li>
-    </ul>
-  </section>
+    <!-- Slide 14 -->
+    <section class="slide">
+      <div class="slide-body">
+        <div class="section-tag">Section III · Empirical Results</div>
+        <h2>Knowledge Score: Mean 3.58 out of 5</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value">3.58 / 5</div>
+            <div class="stat-label">Mean · SD = 1.35 · Median = 3.5 · n = 24</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">50.0%</div>
+            <div class="stat-label">High score (4–5)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">41.7%</div>
+            <div class="stat-label">Medium score (2–3)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">8.3%</div>
+            <div class="stat-label">Low score (0–1)</div>
+          </div>
+        </div>
+        <p>The weakest items were Q9 (citation verification) and Q10 (checking a confident answer), each reported at 57.7%.</p>
+      </div>
+      <footer class="slide-footer">
+        <div class="footer-red">Slide 14</div>
+        <div class="footer-blue"><span>aau.edu.et</span><span>SEEK WISDOM ELEVATE YOUR INTELLECT AND SERVE HUMANITY</span></div>
+      </footer>
+    </section>
 
-  <section>
-    <p>SECTION III · EMPIRICAL RESULTS</p>
-    <h2>Knowledge Score: Mean 3.58 out of 5</h2>
-    <p>Mean knowledge score: 3.58 / 5</p>
-    <p>SD = 1.35 · Median = 3.5 · n = 24</p>
-    <ul>
-      <li>High (4–5): 50.0%</li>
-      <li>Medium (2–3): 41.7%</li>
-      <li>Low (0–1): 8.3%</li>
-    </ul>
-    <p>The weakest items were Q9 (citation verification) and Q10 (checking a confident answer), each reported at 57.7%.</p>
-  </section>
+    <!-- Slide 15 -->
+    <section class="slide">
+      <div class="slide-body">
+        <div class="section-tag">Section III · Empirical Results</div>
+        <h2>Say vs. Know: Checking Does Not Ensure Accuracy</h2>
+        <ul>
+          <li>Among respondents who said they check whether AI references exist, 31.6% (6 of 19) answered the related citation question incorrectly.</li>
+          <li>Among respondents who said they check AI facts against other sources, 27.8% (5 of 18) answered the related confident-answer question incorrectly.</li>
+          <li>These comparisons suggest that reporting a checking habit does not always mean the student can correctly identify the problem in a test question.</li>
+          <li>The results are descriptive and should not be interpreted as evidence of cause and effect.</li>
+        </ul>
+      </div>
+      <footer class="slide-footer">
+        <div class="footer-red">Slide 15</div>
+        <div class="footer-blue"><span>aau.edu.et</span><span>SEEK WISDOM ELEVATE YOUR INTELLECT AND SERVE HUMANITY</span></div>
+      </footer>
+    </section>
 
-  <section>
-    <p>SECTION III · EMPIRICAL RESULTS</p>
-    <h2>Say vs. Know: Checking Does Not Ensure Accuracy</h2>
-    <ul>
-      <li>Among respondents who said they check whether AI references exist, 31.6% (6 of 19) answered the related citation question incorrectly.</li>
-      <li>Among respondents who said they check AI facts against other sources, 27.8% (5 of 18) answered the related confident-answer question incorrectly.</li>
-      <li>These comparisons suggest that reporting a checking habit does not always mean the student can correctly identify the problem in a test question.</li>
-      <li>The results are descriptive and should not be interpreted as evidence of cause and effect.</li>
-    </ul>
-  </section>
+    <!-- Slide 16 -->
+    <section class="slide">
+      <div class="slide-body">
+        <div class="section-tag">Section III · Empirical Results</div>
+        <h2>Training Context: High Demand, Limited Prior Training</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value">91.7%</div>
+            <div class="stat-label">Need AI evaluation training (22/24)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">62.5%</div>
+            <div class="stat-label">Aware of AI-use rules (15/24)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">58.3%</div>
+            <div class="stat-label">Feel over dependent on AI (14/24)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">39.1%</div>
+            <div class="stat-label">Received prior responsible AI training (9/23)</div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <div class="footer-red">Slide 16</div>
+        <div class="footer-blue"><span>aau.edu.et</span><span>SEEK WISDOM ELEVATE YOUR INTELLECT AND SERVE HUMANITY</span></div>
+      </footer>
+    </section>
 
-  <section>
-    <p>SECTION III · EMPIRICAL RESULTS</p>
-    <h2>Training Context: High Demand, Limited Prior Training</h2>
-    <ul>
-      <li>Need AI evaluation training: 91.7% (22/24)</li>
-      <li>Aware of AI-use rules: 62.5% (15/24)</li>
-      <li>Feel over dependent on AI: 58.3% (14/24)</li>
-      <li>Received prior responsible AI training: 39.1% (9/23)</li>
-    </ul>
-  </section>
+    <!-- Slide 17 -->
+    <section class="slide">
+      <div class="slide-body">
+        <div class="section-tag">Section IV · Analytical Interpretation</div>
+        <h2>Interpretation and Discussion</h2>
+        <ul>
+          <li>The findings are descriptive and apply to the 26 respondents; no causal inference is made.</li>
+          <li>Respondents showed awareness that AI can produce errors and that unacknowledged copying is misconduct, but active verification habits were less common.</li>
+          <li>The spread in reported unedited AI text use is consistent with the variation discussed by Marchese and Marchese (2026).</li>
+          <li>The difference between limited prior training (39.1%) and strong demand for training (91.7%) echoes Hossain et al.’s (2026) call for AI literacy training in African LIS education.</li>
+          <li>The convenience sample and small number of respondents limit broader interpretation.</li>
+        </ul>
+      </div>
+      <footer class="slide-footer">
+        <div class="footer-red">Slide 17</div>
+        <div class="footer-blue"><span>aau.edu.et</span><span>SEEK WISDOM ELEVATE YOUR INTELLECT AND SERVE HUMANITY</span></div>
+      </footer>
+    </section>
 
-  <section>
-    <p>SECTION IV · ANALYTICAL INTERPRETATION</p>
-    <h2>Interpretation and Discussion</h2>
-    <ul>
-      <li>The findings are descriptive and apply to the 26 respondents; no causal inference is made.</li>
-      <li>Respondents showed awareness that AI can produce errors and that unacknowledged copying is misconduct, but active verification habits were less common.</li>
-      <li>The spread in reported unedited AI text use is consistent with the variation discussed by Marchese and Marchese (2026).</li>
-      <li>The difference between limited prior training (39.1%) and strong demand for training (91.7%) echoes Hossain et al.’s (2026) call for AI literacy training in African LIS education.</li>
-      <li>The convenience sample and small number of respondents limit broader interpretation.</li>
-    </ul>
-  </section>
+    <!-- Slide 18 -->
+    <section class="slide">
+      <div class="slide-body">
+        <div class="section-tag">Section V · Synthesis and Action</div>
+        <h2>Conclusion: Answers to the Research Questions</h2>
+        <ul>
+          <li><strong>RQ1:</strong> the mean knowledge score was 3.58/5, indicating a moderate result in this sample, with weaker performance on citation and confident-answer checks.</li>
+          <li><strong>RQ2:</strong> AI use was frequent (96.2% daily or weekly), while 26.9% reported submitting unedited AI text.</li>
+          <li>More than half of respondents (58.3%) said they felt over dependent on AI.</li>
+          <li>Overall, frequent use and awareness of AI risks do not necessarily mean that students consistently verify AI-generated academic information.</li>
+        </ul>
+      </div>
+      <footer class="slide-footer">
+        <div class="footer-red">Slide 18</div>
+        <div class="footer-blue"><span>aau.edu.et</span><span>SEEK WISDOM ELEVATE YOUR INTELLECT AND SERVE HUMANITY</span></div>
+      </footer>
+    </section>
 
-  <section>
-    <p>SECTION V · SYNTHESIS AND ACTION</p>
-    <h2>Conclusion: Answers to the Research Questions</h2>
-    <ul>
-      <li>RQ1: the mean knowledge score was 3.58/5, indicating a moderate result in this sample, with weaker performance on citation and confident-answer checks.</li>
-      <li>RQ2: AI use was frequent (96.2% daily or weekly), while 26.9% reported submitting unedited AI text.</li>
-      <li>More than half of respondents (58.3%) said they felt over dependent on AI.</li>
-      <li>Overall, frequent use and awareness of AI risks do not necessarily mean that students consistently verify AI-generated academic information.</li>
-    </ul>
-  </section>
+    <!-- Slide 19 -->
+    <section class="slide">
+      <div class="slide-body">
+        <div class="section-tag">Section V · Recommendations</div>
+        <h2>Recommendations</h2>
+        <ul>
+          <li><strong>Teach verification:</strong> practise checking whether cited articles and references actually exist.</li>
+          <li><strong>Offer AI evaluation training:</strong> respond to the 91.7% of respondents who said they need training.</li>
+          <li><strong>Set clear course rules:</strong> explain which uses of generative AI are permitted in assignments.</li>
+          <li><strong>Discourage uncritical copy-and-paste:</strong> require students to review, edit and acknowledge AI assistance where appropriate.</li>
+        </ul>
+      </div>
+      <footer class="slide-footer">
+        <div class="footer-red">Slide 19</div>
+        <div class="footer-blue"><span>aau.edu.et</span><span>SEEK WISDOM ELEVATE YOUR INTELLECT AND SERVE HUMANITY</span></div>
+      </footer>
+    </section>
 
-  <section>
-    <p>SECTION V · RECOMMENDATIONS</p>
-    <h2>Recommendations</h2>
-    <ul>
-      <li>Teach verification: practise checking whether cited articles and references actually exist.</li>
-      <li>Offer AI evaluation training: respond to the 91.7% of respondents who said they need training.</li>
-      <li>Set clear course rules: explain which uses of generative AI are permitted in assignments.</li>
-      <li>Discourage uncritical copy-and-paste: require students to review, edit and acknowledge AI assistance where appropriate.</li>
-    </ul>
-  </section>
+    <!-- Slide 20 -->
+    <section class="slide">
+      <div class="slide-body">
+        <div class="section-tag">Section V · Methodological Reflection</div>
+        <h2>Limitations and Next-Iteration Plan</h2>
+        <ul>
+          <li>Small convenience sample (N = 26), with 84.6% in Year 3; future research should use a larger, stratified sample.</li>
+          <li>Self-reported habits may be affected by social desirability; future work could add interviews or task-based observation.</li>
+          <li>The five-item knowledge test was not psychometrically validated; a validated AI literacy scale and reliability testing could improve measurement.</li>
+          <li>The study is a single-department snapshot at one point in time; future studies could compare groups and conduct pre/post measurements after training.</li>
+          <li>Some items had missing responses, so item-specific denominators differ.</li>
+        </ul>
+      </div>
+      <footer class="slide-footer">
+        <div class="footer-red">Slide 20</div>
+        <div class="footer-blue"><span>aau.edu.et</span><span>SEEK WISDOM ELEVATE YOUR INTELLECT AND SERVE HUMANITY</span></div>
+      </footer>
+    </section>
 
-  <section>
-    <p>SECTION V · METHODOLOGICAL REFLECTION</p>
-    <h2>Limitations and Next-Iteration Plan</h2>
-    <ul>
-      <li>Small convenience sample (N = 26), with 84.6% in Year 3; future research should use a larger, stratified sample.</li>
-      <li>Self-reported habits may be affected by social desirability; future work could add interviews or task-based observation.</li>
-      <li>The five-item knowledge test was not psychometrically validated; a validated AI literacy scale and reliability testing could improve measurement.</li>
-      <li>The study is a single-department snapshot at one point in time; future studies could compare groups and conduct pre/post measurements after training.</li>
-      <li>Some items had missing responses, so item-specific denominators differ.</li>
-    </ul>
-  </section>
+    <!-- Slide 21 -->
+    <section class="slide">
+      <div class="slide-body title-slide">
+        <div class="section-tag">Group 5 · School of Information Science · AAU</div>
+        <h2>Thank You and Questions</h2>
+        <p>AAU Information Science students use AI frequently and recognize that it can make mistakes. The findings point to a need for practical verification skills and clearer course-level guidance.</p>
+        <p><strong>Research repository:</strong> github.com/abenezergirma004-design/research-project</p>
+      </div>
+      <footer class="slide-footer">
+        <div class="footer-red">Slide 21</div>
+        <div class="footer-blue"><span>aau.edu.et</span><span>SEEK WISDOM ELEVATE YOUR INTELLECT AND SERVE HUMANITY</span></div>
+      </footer>
+    </section>
 
-  <section>
-    <p>GROUP 5 · SCHOOL OF INFORMATION SCIENCE · AAU</p>
-    <h2>Thank You and Questions</h2>
-    <p>AAU Information Science students use AI frequently and recognize that it can make mistakes. The findings point to a need for practical verification skills and clearer course-level guidance.</p>
-    <p>Research repository: github.com/abenezergirma004-design/research-project</p>
-  </section>
+    <!-- Slide 22 -->
+    <section class="slide">
+      <div class="slide-body">
+        <div class="section-tag">Appendix · A</div>
+        <h2>Knowledge Answer Key</h2>
+        <ul>
+          <li><strong>Q9</strong> – Search for the article to confirm that it exists: 57.7%.</li>
+          <li><strong>Q10</strong> – Check the answer against a textbook or peer-reviewed source: 57.7%.</li>
+          <li><strong>Q11</strong> – AI can contain invented facts or references: 84.0%.</li>
+          <li><strong>Q12</strong> – A peer-reviewed journal article is a reliable academic source: 72.0%.</li>
+          <li><strong>Q13</strong> – Unacknowledged copying can be academic misconduct or lack of transparency: 88.0%.</li>
+        </ul>
+        <p style="margin-top: 0.75rem;">Knowledge score summary: mean 3.58/5; SD 1.35; median 3.5 (n = 24).</p>
+      </div>
+      <footer class="slide-footer">
+        <div class="footer-red">Slide 22</div>
+        <div class="footer-blue"><span>aau.edu.et</span><span>SEEK WISDOM ELEVATE YOUR INTELLECT AND SERVE HUMANITY</span></div>
+      </footer>
+    </section>
 
-  <section>
-    <p>APPENDIX · A</p>
-    <h2>Knowledge Answer Key</h2>
-    <ul>
-      <li>Q9 – Search for the article to confirm that it exists: 57.7%.</li>
-      <li>Q10 – Check the answer against a textbook or peer-reviewed source: 57.7%.</li>
-      <li>Q11 – AI can contain invented facts or references: 84.0%.</li>
-      <li>Q12 – A peer-reviewed journal article is a reliable academic source: 72.0%.</li>
-      <li>Q13 – Unacknowledged copying can be academic misconduct or lack of transparency: 88.0%.</li>
-    </ul>
-    <p>Knowledge score summary: mean 3.58/5; SD 1.35; median 3.5 (n = 24).</p>
-  </section>
+    <!-- Slide 23 -->
+    <section class="slide">
+      <div class="slide-body">
+        <div class="section-tag">Appendix · B</div>
+        <h2>Complete Likert Results: Evaluation Habits (Q8)</h2>
+        <ul>
+          <li>Check AI facts against other sources: Disagree 15.4% · Neutral 15.4% · Agree 69.2%.</li>
+          <li>Check whether AI references exist: Disagree 19.2% · Neutral 7.7% · Agree 73.1%.</li>
+          <li>Can identify an inaccurate AI answer: Disagree 7.7% · Neutral 30.8% · Agree 61.5%.</li>
+          <li>Compare more than one source: Disagree 19.2% · Neutral 34.6% · Agree 46.2%.</li>
+          <li>Know AI can give confident wrong answers: Disagree 3.8% · Neutral 15.4% · Agree 80.8%.</li>
+        </ul>
+      </div>
+      <footer class="slide-footer">
+        <div class="footer-red">Slide 23</div>
+        <div class="footer-blue"><span>aau.edu.et</span><span>SEEK WISDOM ELEVATE YOUR INTELLECT AND SERVE HUMANITY</span></div>
+      </footer>
+    </section>
 
-  <section>
-    <p>APPENDIX · B</p>
-    <h2>Complete Likert Results: Evaluation Habits (Q8)</h2>
-    <ul>
-      <li>Check AI facts against other sources: Disagree 15.4% · Neutral 15.4% · Agree 69.2%.</li>
-      <li>Check whether AI references exist: Disagree 19.2% · Neutral 7.7% · Agree 73.1%.</li>
-      <li>Can identify an inaccurate AI answer: Disagree 7.7% · Neutral 30.8% · Agree 61.5%.</li>
-      <li>Compare more than one source: Disagree 19.2% · Neutral 34.6% · Agree 46.2%.</li>
-      <li>Know AI can give confident wrong answers: Disagree 3.8% · Neutral 15.4% · Agree 80.8%.</li>
-    </ul>
-  </section>
+    <!-- Slide 24 -->
+    <section class="slide">
+      <div class="slide-body">
+        <div class="section-tag">Appendix · C</div>
+        <h2>Complete Likert Results: Training and Rules (Q15)</h2>
+        <ul>
+          <li>Aware of AI-use rules (n = 24): Disagree 16.7% · Neutral 20.8% · Agree 62.5%.</li>
+          <li>Received responsible AI training (n = 23): Disagree 30.4% · Neutral 30.4% · Agree 39.1%.</li>
+          <li>Feel dependent on AI too much (n = 24): Disagree 12.5% · Neutral 29.2% · Agree 58.3%.</li>
+          <li>Need training on evaluating AI information (n = 24): Disagree 4.2% · Neutral 4.2% · Agree 91.7%.</li>
+        </ul>
+      </div>
+      <footer class="slide-footer">
+        <div class="footer-red">Slide 24</div>
+        <div class="footer-blue"><span>aau.edu.et</span><span>SEEK WISDOM ELEVATE YOUR INTELLECT AND SERVE HUMANITY</span></div>
+      </footer>
+    </section>
 
-  <section>
-    <p>APPENDIX · C</p>
-    <h2>Complete Likert Results: Training and Rules (Q15)</h2>
-    <ul>
-      <li>Aware of AI-use rules (n = 24): Disagree 16.7% · Neutral 20.8% · Agree 62.5%.</li>
-      <li>Received responsible AI training (n = 23): Disagree 30.4% · Neutral 30.4% · Agree 39.1%.</li>
-      <li>Feel dependent on AI too much (n = 24): Disagree 12.5% · Neutral 29.2% · Agree 58.3%.</li>
-      <li>Need training on evaluating AI information (n = 24): Disagree 4.2% · Neutral 4.2% · Agree 91.7%.</li>
-    </ul>
-  </section>
+    <!-- Slide 25 -->
+    <section class="slide">
+      <div class="slide-body">
+        <div class="section-tag">Appendix · D</div>
+        <h2>Reproducibility and AI Usage Declaration</h2>
+        <ul>
+          <li>The project repository contains the questionnaire, cleaned data, analysis script and report materials.</li>
+          <li>The analysis was conducted using Google Sheets and a Python pandas script.</li>
+          <li>AI assistance was used for initial item drafting, Python script structure, clarity editing and slide layout.</li>
+          <li>AI was not used to generate the survey responses or academic citations.</li>
+          <li>The questionnaire was pilot-tested, and the reported statistics were checked against the cleaned response data.</li>
+        </ul>
+      </div>
+      <footer class="slide-footer">
+        <div class="footer-red">Slide 25</div>
+        <div class="footer-blue"><span>aau.edu.et</span><span>SEEK WISDOM ELEVATE YOUR INTELLECT AND SERVE HUMANITY</span></div>
+      </footer>
+    </section>
+  </main>
 
-  <section>
-    <p>APPENDIX · D</p>
-    <h2>Reproducibility and AI Usage Declaration</h2>
-    <ul>
-      <li>The project repository contains the questionnaire, cleaned data, analysis script and report materials.</li>
-      <li>The analysis was conducted using Google Sheets and a Python pandas script.</li>
-      <li>AI assistance was used for initial item drafting, Python script structure, clarity editing and slide layout.</li>
-      <li>AI was not used to generate the survey responses or academic citations.</li>
-      <li>The questionnaire was pilot-tested, and the reported statistics were checked against the cleaned response data.</li>
-    </ul>
-  </section>
+  <nav class="controls" aria-label="Slide navigation">
+    <button class="nav-btn" id="prevBtn" type="button">← Previous</button>
+    <span class="slide-counter" id="counter">1 / 25</span>
+    <span class="hint">Use Left / Right arrow keys or Space to navigate</span>
+    <button class="nav-btn" id="nextBtn" type="button">Next →</button>
+  </nav>
 
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const counter = document.getElementById('counter');
+
+    let current = 0;
+
+    function updateSlide(index) {
+      current = Math.max(0, Math.min(index, slides.length - 1));
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === current);
+      });
+      counter.textContent = `${current + 1} / ${slides.length}`;
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === slides.length - 1;
+    }
+
+    prevBtn.addEventListener('click', () => updateSlide(current - 1));
+    nextBtn.addEventListener('click', () => updateSlide(current + 1));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        updateSlide(current + 1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        updateSlide(current - 1);
+      }
+    });
+
+    updateSlide(0);
+  </script>
 </body>
 </html>
 ```[cite: 1]
